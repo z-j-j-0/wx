@@ -1,0 +1,19 @@
+@model Zlink.ViewModel.ActivityManager.ActivityAdminDetailVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>@Localizer["Sys.Info"]：</label>
+                <div class="alert alert-warning">
+                    @Localizer["Sys.DeleteConfirm"]: @Model.Entity.ActivityName
+                </div>
+            </div>
+        </div>
+    </wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

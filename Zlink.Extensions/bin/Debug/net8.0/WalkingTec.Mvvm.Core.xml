@@ -1,0 +1,5041 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WalkingTec.Mvvm.Core</name>
+    </assembly>
+    <members>
+        <member name="T:WalkingTec.Mvvm.Core.ActionDescriptionAttribute">
+            <summary>
+            标记Controller和Action的描述
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ActionDescriptionAttribute.Description">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ActionDescriptionAttribute.#ctor(System.String)">
+            <summary>
+            新建一个描述
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.AllRightsAttribute">
+            <summary>
+            标记Controller或Action不受权限控制，只要登录任何人都可访问
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.CanNotEditAttribute">
+            <summary>
+            标记模型上的字段不能被修改
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FixConnectionAttribute">
+            <summary>
+            标记Controller或Action使用固定的连接字符串，不受其他设定控制
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.FixConnectionAttribute.CsName">
+            <summary>
+            连接字符串名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.FixConnectionAttribute.Operation">
+            <summary>
+            操作类型，读或写
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FixConnectionAttribute.#ctor(WalkingTec.Mvvm.Core.DBOperationEnum,System.String)">
+            <summary>
+            新建固定连接字符串标记
+            </summary>
+            <param name="Operation">Operation</param>
+            <param name="CsName">the key of the ConnectionString in appsettings</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FixConnectionAttribute.#ctor(WalkingTec.Mvvm.Core.DBTypeEnum,WalkingTec.Mvvm.Core.DBOperationEnum,System.String)">
+            <summary>
+            操作类型，读或写
+            </summary>
+            <param name="DbType">the database type, if t is Default, the value in appsettings will be used</param>
+            <param name="Operation">Operation</param>
+            <param name="CsName">the key of the ConnectionString in appsettings</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.MainTenantOnlyAttribute">
+            <summary>
+            标记Action只能由主用户访问，租户用户不能访问
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Attributes.MiddleTableAttribute">
+            <summary>
+            标记某个Model是一个多对多的中间表
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.PublicAttribute">
+            <summary>
+            标记Action返回的为公共页面，跳过权限验证，不需要登录即可访问
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ReInitAttribute">
+            <summary>
+            标记VM中的ReInit方法是在提交错误时触发，提交成功时触发，或是都触发。这是为了一些特殊逻辑的VM设计的
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ReInitAttribute.ReInitMode">
+            <summary>
+            触发模式
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ReInitAttribute.#ctor(WalkingTec.Mvvm.Core.ReInitModes)">
+            <summary>
+            新建触发标记
+            </summary>
+            <param name="mode">触发模式</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SoftFKAttribute">
+            <summary>
+            标记模型上的字段不能被修改
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SoftKeyAttribute">
+            <summary>
+            标记模型上的字段不能被修改
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IBaseBatchVM`1">
+            <summary>
+            批量操作VM接口
+            </summary>
+            <typeparam name="TEditModel">批量修改的VM</typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseBatchVM`1.LinkedVM">
+            <summary>
+            批量修改的VM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseBatchVM`1.ListVM">
+            <summary>
+            批量列表VM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseBatchVM`1.Ids">
+            <summary>
+            列表数据的Id数组
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseBatchVM`1.ErrorMessage">
+            <summary>
+            批量操作的错误
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BaseBatchVM`2">
+            <summary>
+            批量操作的基础VM，所有批量操作的VM应继承本类
+            </summary>
+            <typeparam name="TModel">批量修改的VM</typeparam>
+            <typeparam name="TLinkModel">批量列表VM</typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseBatchVM`2.LinkedVM">
+            <summary>
+            批量修改的VM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseBatchVM`2.ListVM">
+            <summary>
+            批量列表VM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseBatchVM`2.ErrorMessage">
+            <summary>
+            批量操作的错误
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseBatchVM`2.Ids">
+            <summary>
+            列表数据的Id数组
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseBatchVM`2.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseBatchVM`2.SetExceptionMessage(System.Exception,System.String)">
+            <summary>
+            添加错误信息
+            </summary>
+            <param name="e">错误</param>
+            <param name="id">数据Id</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseBatchVM`2.CheckIfCanDelete(System.Object,System.String@)">
+            <summary>
+            检查是否可以删除，当进行批量删除操作时会调用本函数。子类如果有特殊判断应重载本函数
+            </summary>
+            <param name="id">数据Id</param>
+            <param name="errorMessage">错误信息</param>
+            <returns>true代表可以删除，false代表不能删除</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseBatchVM`2.DoBatchDelete">
+            <summary>
+            批量删除，默认对Ids中包含的主键的数据进行删除。子类如果有特殊判断应重载本函数
+            </summary>
+            <returns>true代表成功，false代表失败</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseBatchVM`2.DoBatchEdit">
+            <summary>
+            批量修改，默认对Ids中包含的数据进行修改，子类如果有特殊判断应重载本函数
+            </summary>
+            <returns>true代表成功，false代表失败</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IBaseCRUDVM`1">
+            <summary>
+            单表增删改查VM的接口
+            </summary>
+            <typeparam name="T">继承TopBasePoco的类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.SetEntityById(System.Object)">
+            <summary>
+            根据主键Id获取Entity
+            </summary>
+            <param name="id">主键Id</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.SetEntity(System.Object)">
+            <summary>
+            设置Entity
+            </summary>
+            <param name="entity">要设定的TopBasePoco</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.DoAdd">
+            <summary>
+            添加
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.DoEdit(System.Boolean)">
+            <summary>
+            修改
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.DoDelete">
+            <summary>
+            删除，对于TopBasePoco进行物理删除，对于PersistPoco把IsValid修改为false
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.GetApproveLogs">
+            <summary>
+            获取流程审批的记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.DoRealDelete">
+            <summary>
+            彻底删除，对PersistPoco进行物理删除
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.CopyContext(WalkingTec.Mvvm.Core.BaseVM)">
+            <summary>
+            将源VM的上数据库上下文，Session，登录用户信息，模型状态信息，缓存信息等内容复制到本VM中
+            </summary>
+            <param name="vm">复制的源</param>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseCRUDVM`1.ByPassBaseValidation">
+            <summary>
+            是否跳过基类的唯一性验证，批量导入的时候唯一性验证会由存储过程完成，不需要单独调用本类的验证方法
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BaseCRUDVM`1">
+            <summary>
+            单表增删改查基类，所有单表操作的VM应该继承这个基类
+            </summary>
+            <typeparam name="TModel">继承TopBasePoco的类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SetDuplicatedCheck">
+            <summary>
+            设定添加和修改时对于重复数据的判断，子类进行相关操作时应重载这个函数
+            </summary>
+            <returns>唯一性属性</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SetInclude(System.Linq.Expressions.Expression{System.Func{`0,System.Object}}[])">
+            <summary>
+            设定读取是Include的内容
+            </summary>
+            <param name="exps">需要关联的类</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SetEntityById(System.Object)">
+            <summary>
+            根据主键Id设定Entity
+            </summary>
+            <param name="id">主键Id</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SetEntity(System.Object)">
+            <summary>
+            设置Entity
+            </summary>
+            <param name="entity">要设定的TopBasePoco</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.GetById(System.Object)">
+            <summary>
+            根据主键获取Entity
+            </summary>
+            <param name="Id">主键Id</param>
+            <returns>Entity</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.DoAdd">
+            <summary>
+            添加，进行默认的添加操作。子类如有自定义操作应重载本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.DoEdit(System.Boolean)">
+            <summary>
+            修改，进行默认的修改操作。子类如有自定义操作应重载本函数
+            </summary>
+            <param name="updateAllFields">为true时，框架会更新当前Entity的全部值，为false时，框架会检查Request.Form里的key，只更新表单提交的字段</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.DoDelete">
+            <summary>
+            删除，进行默认的删除操作。子类如有自定义操作应重载本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.DoRealDelete">
+            <summary>
+            物理删除，对于普通的TopBasePoco和Delete操作相同，对于PersistPoco则进行真正的删除。子类如有自定义操作应重载本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.CreateFieldsInfo(WalkingTec.Mvvm.Core.DuplicatedField{`0}[])">
+            <summary>
+            创建重复数据信息
+            </summary>
+            <param name="FieldExps">重复数据信息</param>
+            <returns>重复数据信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SimpleField(System.Linq.Expressions.Expression{System.Func{`0,System.Object}})">
+            <summary>
+            创建一个简单重复数据信息
+            </summary>
+            <param name="FieldExp">重复数据的字段</param>
+            <returns>重复数据信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.SubField``1(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.List{``0}}},System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            创建一个关联到其他表数组中数据的重复信息
+            </summary>
+            <typeparam name="V">关联表类</typeparam>
+            <param name="MiddleExp">指向关联表类数组的Lambda</param>
+            <param name="FieldExps">指向最终字段的Lambda</param>
+            <returns>重复数据信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.Validate">
+            <summary>
+            验证数据，默认验证重复数据。子类如需要其他自定义验证，则重载这个函数
+            </summary>
+            <returns>验证结果</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.ValidateDuplicateData">
+            <summary>
+            验证重复数据
+            如果存在重复的数据，则返回已存在数据的id列表
+            如果不存在重复数据，则返回一个空列表
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.GetValidationFieldName(System.Reflection.PropertyInfo)">
+            <summary>
+            根据属性信息获取验证字段名
+            </summary>
+            <param name="pi">属性信息</param>
+            <returns>验证字段名称数组，用于ValidationResult</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.WorkflowRollBack(System.String,System.String,System.String)">
+            <summary>
+            回撤到上一个审核节点，如果当前的审核节点是第一个，则会删除流程；如果流程已经结束则不可回撤
+            </summary>
+            <param name="remark"></param>
+            <param name="flowName"></param>
+            <param name="tag"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseCRUDVM`1.GetApproveLogs">
+            <summary>
+            获取审批的日志
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IBaseImport`1">
+            <summary>
+            导入接口
+            </summary>
+            <typeparam name="T">导入模版类</typeparam>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BaseImportVM`2">
+            <summary>
+            导入基类，Excel导入的类应继承本类
+            </summary>
+            <typeparam name="T">导入模版类</typeparam>
+            <typeparam name="P">导入的Model类</typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.UploadFileId">
+            <summary>
+            上传文件的Id，方便导入等操作中进行绑定，这类操作需要上传文件但不需要记录在数据库中，所以Model层中没有文件Id的字段
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.FileDisplayName">
+            <summary>
+            下载模板显示名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.ErrorListVM">
+            <summary>
+            错误列表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.ValidityTemplateType">
+            <summary>
+            是否验证模板类型（当其他系统模板导入到某模块时可设置为False）
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.Parms">
+            <summary>
+            下载模版页面的参数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.EntityList">
+            <summary>
+            要导入的Model列表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.Template">
+            <summary>
+            模版
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.BaseImportVM`2.isEntityListSet">
+            <summary>
+            Model数据是否已被赋值
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.BaseImportVM`2.xssfworkbook">
+            <summary>
+            声明XSSF
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.BaseImportVM`2.finalInfo">
+            <summary>
+            唯一性验证
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.HasSubTable">
+            <summary>
+            是否存在主子表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.UseBulkSave">
+            <summary>
+            是否在sqlserver时使用bulk导入
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseImportVM`2.IsOverWriteExistData">
+            <summary>
+            是否覆盖已有数据
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.GenerateTemplate(System.String@)">
+            <summary>
+            生成模版
+            </summary>
+            <param name="displayName">模版文件名</param>
+            <returns>生成的模版</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetParms(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            设置模版参数
+            </summary>
+            <param name="parms">参数</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetDuplicatedCheck">
+            <summary>
+            设置数据唯一性验证，子类中如果需要数据唯一性验证，应重写此方法
+            </summary>
+            <returns>唯一性属性</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetEntityList">
+            <summary>
+            获取上传的结果值
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetTemplateData">
+            <summary>
+            获取上传模板中填写的数据，包含了对模板正确性的验证
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetEntityData">
+            <summary>
+            根据模板中的数据，填写导入类的集合中
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetValidateCheck">
+            <summary>
+            进行上传中的错误验证
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.BatchSaveData">
+            <summary>
+            保存指定表中的数据
+            </summary>
+            <returns>成功返回True，失败返回False</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.BulkInsert``1(WalkingTec.Mvvm.Core.IDataContext,System.String,System.Collections.Generic.IList{``0})">
+            <summary>
+            批量插入数据库操作，支持SqlServer
+            </summary>
+            <typeparam name="K"></typeparam>
+            <param name="dc">data context</param>
+            <param name="tableName"></param>
+            <param name="list"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.IsEmptyRow(NPOI.XSSF.UserModel.XSSFRow,System.Int32)">
+            <summary>
+            验证Excel中某行是否为空行
+            </summary>
+            <param name="row">行数</param>
+            <param name="colCount">列数</param>
+            <returns>True代表空行，False代表非空行</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.CopyExcelPropety(WalkingTec.Mvvm.Core.ExcelPropety)">
+            <summary>
+            复制Excel属性
+            </summary>
+            <param name="excelPropety">单元格属性</param>
+            <returns>复制后的单元格</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SetExceptionMessage(System.Exception,System.Nullable{System.Int64})">
+            <summary>
+            设置错误信息
+            </summary>
+            <param name="e">异常</param>
+            <param name="id">数据Id</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.IsDuplicateData(`1,WalkingTec.Mvvm.Core.DuplicatedInfo{`1})">
+            <summary>
+            判断数据是否在库中存在重复数据
+            </summary>
+            <param name="Entity">要验证的数据</param>
+            <param name="checkCondition">验证表达式</param>
+            <returns>null代表没有重复</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SimpleField(System.Linq.Expressions.Expression{System.Func{`1,System.Object}})">
+            <summary>
+            创建一个简单重复数据信息
+            </summary>
+            <param name="FieldExp">重复数据的字段</param>
+            <returns>重复数据信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseImportVM`2.SubField``1(System.Linq.Expressions.Expression{System.Func{`1,System.Collections.Generic.List{``0}}},System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            创建一个关联到其他表数组中数据的重复信息
+            </summary>
+            <typeparam name="V">关联表类</typeparam>
+            <param name="MiddleExp">指向关联表类数组的Lambda</param>
+            <param name="FieldExps">指向最终字段的Lambda</param>
+            <returns>重复数据信息</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.TemplateErrorListVM">
+            <summary>
+            错误数据列表
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ListVMSearchModeEnum">
+            <summary>
+            ListVM的搜索模式枚举
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ListVMSearchModeEnum.Custom1">
+            <summary>
+            用户查询
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ListVMSearchModeEnum.Custom2">
+            <summary>
+            领导查询
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BasePagedListVM`2">
+            <summary>
+            ListVM的基类，所有ListVM应该继承这个类， 基类提供了搜索，导出等列表常用功能
+            </summary>
+            <typeparam name="TModel">ListVM中的Model类</typeparam>
+            <typeparam name="TSearcher">ListVM使用的Searcher类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetChildrenDepth">
+            <summary>
+            多级表头深度  默认 1级
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.GridHeaders">
+            <summary>
+            GridHeaders
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetHeaders">
+            <summary>
+            GetHeaders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2._getHeaderDepth">
+            <summary>
+            计算多级表头深度
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetGridActions">
+            <summary>
+            页面动作
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.InitGridHeader">
+            <summary>
+            初始化 InitGridHeader，继承的类应该重载这个函数来设定数据的列和动作
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GenerateExcel">
+            <summary>
+            生成Excel
+            </summary>
+            <returns>生成的Excel文件</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GenerateWorkBook(System.Collections.Generic.List{`0})">
+            <summary>
+            根据集合生成单个Excel
+            </summary>
+            <param name="List"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.MakeExcelHeader(NPOI.SS.UserModel.ISheet,System.Collections.Generic.IEnumerable{WalkingTec.Mvvm.Core.IGridColumn{`0}},System.Int32,System.Int32,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            生成Excel的表头
+            </summary>
+            <param name="sheet"></param>
+            <param name="cols"></param>
+            <param name="rowIndex"></param>
+            <param name="colIndex"></param>
+            <param name="style"></param>
+            <returns></returns>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.BasePagedListVM`2.OnAfterInitList">
+            <summary>
+            InitList后触发的事件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.Ids">
+             <summary>
+            记录批量操作时列表中选择的Id
+             </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.IsSearched">
+            <summary>
+            是否已经搜索过
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.SearcherMode">
+            <summary>
+            查询模式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.NeedPage">
+            <summary>
+            是否需要分页
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.ExportMaxCount">
+            <summary>
+            允许导出Excel的最大行数，超过行数会分成多个文件，最多不能超过100万
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.ExportExcelCount">
+            <summary>
+            根据允许导出的Excel最大行数，算出最终导出的Excel个数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.ExportTitleBackColor">
+            <summary>
+            导出文件第一行背景颜色，使用HSSFColor，例如：HSSFColor.Red.Index
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.ExportTitleFontColor">
+            <summary>
+            导出文件第一行文字颜色，使用HSSFColor，例如：HSSFColor.Red.Index
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.EntityList">
+            <summary>
+            数据列表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.Searcher">
+            <summary>
+            搜索条件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.SearcherDivId">
+            <summary>
+            使用 VM 的 Id 来生成 SearcherDiv 的 Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePagedListVM`2.ReplaceWhere">
+            <summary>
+            替换查询条件，如果被赋值，则列表会使用里面的Lambda来替换原有Query里面的Where条件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetEntityList">
+            <summary>
+            获取数据列表
+            </summary>
+            <returns>数据列表</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.DoInitListVM">
+            <summary>
+            调用InitListVM并触发OnAfterInitList事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.InitListVM">
+            <summary>
+            初始化ListVM，继承的类应该重载这个函数来设定数据的列和动作
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.SetFullRowColor(System.Object)">
+            <summary>
+            设定行前景色，继承的类应重载这个函数来根据每行的数据显示不同的前景色
+            </summary>
+            <param name="entity">数据</param>
+            <returns>前景颜色</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.SetFullRowBgColor(System.Object)">
+            <summary>
+            设定行背景色，继承的类应重载这个函数来根据每行的数据显示不同的背景色
+            </summary>
+            <param name="entity">数据</param>
+            <returns>背景颜色</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetSearchQuery">
+            <summary>
+            设定搜索语句，继承的类应该重载这个函数来指定自己的搜索语句
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetExportQuery">
+            <summary>
+            设定导出时搜索语句，继承的类应该重载这个函数来指定自己导出时的搜索语句，如不指定则默认和搜索用的搜索语句相同
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetSelectorQuery">
+            <summary>
+            设定搜索语句，继承的类应该重载这个函数来指定自己导出时的搜索语句，如不指定则默认和搜索用的搜索语句相同
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetCheckedExportQuery">
+            <summary>
+            设定勾选后导出的搜索语句，继承的类应该重载这个函数来指定自己导出时的搜索语句，如不指定则默认和搜索用的搜索语句相同
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetBatchQuery">
+            <summary>
+            设定批量模式下的搜索语句，继承的类应重载这个函数来指定自己批量模式的搜索语句，如果不指定则默认使用Ids.Contains(x.Id)来代替搜索语句中的Where条件
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetMasterDetailsQuery">
+            <summary>
+            设定主从模式的搜索语句，继承的类应该重载这个函数来指定自己主从模式的搜索语句，如不指定则默认和搜索用的搜索语句相同
+            </summary>
+            <returns>搜索语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.DoSearch">
+            <summary>
+            进行搜索
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.AfterDoSearcher">
+            <summary>
+            搜索后运行的函数，继承的类如果需要在搜索结束后进行其他操作，可重载这个函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.RemoveActionColumn(System.Object)">
+            <summary>
+            删除所有ActionGridColumn的列
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.AddErrorColumn">
+            <summary>
+            添加Error列，主要为批量模式使用
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasePagedListVM`2.GetCanRollbackApproves(System.String)">
+            <summary>
+            获取可以回撤的，只是获取当前分页的
+            </summary>
+            <param name="flowname"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BaseSearcher">
+            <summary>
+            搜索条件基类，一般和ListVM配合使用实现对ListVM的搜索功能。
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.Page">
+            <summary>
+            当前页
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.Limit">
+            <summary>
+            每页数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.Count">
+            <summary>
+            记录数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.PageCount">
+            <summary>
+            分页数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.FC">
+            <summary>
+            记录 Controller 中的表单数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.VMFullName">
+            <summary>
+            获取VM的全名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.DC">
+            <summary>
+            数据库环境
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.Session">
+            <summary>
+            Session信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.LoginUserInfo">
+            <summary>
+            当前登录人信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.SortInfo">
+            <summary>
+            排序信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseSearcher.IsExpanded">
+            <summary>
+            前台搜索框是否展开
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.BaseSearcher.OnAfterInit">
+            <summary>
+            InitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.BaseSearcher.OnAfterReInit">
+            <summary>
+            ReInitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseSearcher.DoInit">
+            <summary>
+            调用 InitVM 并触发 OnAfterInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseSearcher.DoReInit">
+            <summary>
+            调用 ReInitVM 并触发 OnAfterReInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseSearcher.InitVM">
+            <summary>
+            初始化ViewModel，框架会在创建VM实例之后自动调用本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseSearcher.ReInitVM">
+            <summary>
+            从新初始化ViewModel，框架会在验证失败时自动调用本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseSearcher.CopyContext(WalkingTec.Mvvm.Core.IBaseVM)">
+            <summary>
+            将源 VM 的 FC 等内容复制到本VM中
+            </summary>
+            <param name="vm"></param>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseTemplateVM.FileDisplayName">
+            <summary>
+            下载模板显示名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseTemplateVM.ValidityTemplateType">
+            <summary>
+            是否验证模板类型（当其他系统模板导入到某模块时可设置为False）
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseTemplateVM.TemplateDataTable">
+            <summary>
+            需要导出的数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseTemplateVM.Parms">
+            <summary>
+            下载模版页面参数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseTemplateVM.ExcelIndex">
+            <summary>
+            Excel索引
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseTemplateVM.InitExcelData">
+            <summary>
+            初始化Excel属性数据  包括动态列,列表中的下拉选项
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseTemplateVM.SetTemplateDataValus">
+            <summary>
+            初始化模版数据
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseTemplateVM.GenerateTemplate(System.String@)">
+            <summary>
+            生成模板
+            </summary>
+            <param name="displayName">文件名</param>
+            <returns>生成的模版文件</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BaseVM">
+            <summary>
+            所有ViewModel的基类，提供了基本的功能
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.#ctor">
+            <summary>
+            BaseVM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.UniqueId">
+            <summary>
+            VM实例的Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.WindowIds">
+            <summary>
+            前台传递过来的弹出窗口ID，多层弹出窗口用逗号分隔
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.ViewDivId">
+            <summary>
+            PartialView中主Div的Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.DC">
+            <summary>
+            数据库环境
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.VMFullName">
+            <summary>
+            获取VM的全名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.CreatorAssembly">
+            <summary>
+            获取VM所在Dll
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.CurrentCS">
+            <summary>
+            获取当前使用的连接字符串
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.FC">
+            <summary>
+            记录Controller中传递过来的表单数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.ConfigInfo">
+            <summary>
+            获取配置文件的信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.CurrentWindowId">
+            <summary>
+            当前弹出层ID
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.ParentWindowId">
+            <summary>
+            父级弹出层ID
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.LoginUserInfo">
+            <summary>
+            当前登录人信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.CurrentUrl">
+            <summary>
+            当前Url
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.FromView">
+            <summary>
+            记录原始提交页面
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.CurrentView">
+            <summary>
+            记录当前页面
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.Session">
+            <summary>
+            Session信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.MSD">
+            <summary>
+            Controller传递过来的ModelState信息
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BaseVM.DeletedFileIds">
+            <summary>
+            用于保存删除的附件ID
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.BaseVM.OnAfterInit">
+            <summary>
+            InitVM完成后触发的事件
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.BaseVM.OnAfterReInit">
+            <summary>
+            ReInitVM完成后触发的事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.DoInit">
+            <summary>
+            调用 InitVM 并触发 OnAfterInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.DoReInit">
+            <summary>
+            调用 ReInitVM 并触发 OnAfterReInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.InitVM">
+            <summary>
+            初始化ViewModel，框架会在创建VM实例之后自动调用本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.ReInitVM">
+            <summary>
+            从新初始化ViewModel，框架会在验证失败时自动调用本函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.Validate">
+            <summary>
+            验证函数，MVC会在提交数据的时候自动调用本函数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BaseVM.CopyContext(WalkingTec.Mvvm.Core.BaseVM)">
+            <summary>
+            将源VM的上数据库上下文，Session，登录用户信息，模型状态信息，缓存信息等内容复制到本VM中
+            </summary>
+            <param name="vm">复制的源</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Configs">
+            <summary>
+            Configs
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.Connections">
+            <summary>
+            ConnectionStrings
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.Domains">
+            <summary>
+            ConnectionStrings
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.IsQuickDebug">
+            <summary>
+            Is debug mode
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.EnableTenant">
+            <summary>
+            Is debug mode
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.CookiePre">
+            <summary>
+            Cookie prefix
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.PageMode">
+            <summary>
+            PageMode
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.TabMode">
+            <summary>
+            TabMode
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.BlazorMode">
+            <summary>
+            TabMode
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.AppSettings">
+            <summary>
+            Custom settings
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.FileUploadOptions">
+            <summary>
+            FileOptions
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.UIOptions">
+            <summary>
+            UIOptions
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.IsFilePublic">
+            <summary>
+            Is FileAttachment public
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.UEditorOptions">
+            <summary>
+            UEditor配置
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.CorsOptions">
+            <summary>
+             Cors configs
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.Languages">
+            <summary>
+            Support Languages
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.CookieOptions">
+            <summary>
+             Cors configs
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Configs.JwtOptions">
+            <summary>
+             Cors configs
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts">
+            <summary>
+            DefaultConfigConsts
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_UPLOAD_DIR">
+            <summary>
+            默认上传路径
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_RPP">
+            <summary>
+            默认列表行数
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_UPLOAD_LIMIT">
+            <summary>
+            默认上传文件限制
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_COMBOBOX_DEFAULT_ENABLE_SEARCH">
+            <summary>
+            默认允许ComboBox搜索
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_DATETIME_DEFAULT_READONLY">
+            <summary>
+            默认开启DateTime只读
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ConfigOptions.DefaultConfigConsts.DEFAULT_SEARCHPANEL_DEFAULT_EXPAND">
+            <summary>
+            默认展开SearchPanel内容
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ConfigOptions.FileUploadOptions">
+            <summary>
+            FileOptions
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.FileUploadOptions.SaveFileMode">
+            <summary>
+            文件保存位置
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.FileUploadOptions.UploadLimit">
+            <summary>
+            上传文件限制 单位字节 默认 20 * 1024 * 1024 = 20971520 bytes
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageActionName">
+            <summary>
+            执行上传图片的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageFieldName">
+            <summary>
+            提交的图片表单名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageMaxSize">
+            <summary>
+            上传大小限制，单位B
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageAllowFiles">
+            <summary>
+            上传图片格式显示
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageCompressEnable">
+            <summary>
+            是否压缩图片,默认是true
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageCompressBorder">
+            <summary>
+            图片压缩最长边限制
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageInsertAlign">
+            <summary>
+            插入的图片浮动方式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageUrlPrefix">
+            <summary>
+            图片访问路径前缀 默认返回全路径
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImagePathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlActionName">
+            <summary>
+            执行上传涂鸦的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlFieldName">
+            <summary>
+            提交的图片表单名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlPathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlMaxSize">
+            <summary>
+            上传大小限制，单位B
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlUrlPrefix">
+            <summary>
+            图片访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ScrawlInsertAlign">
+            <summary>
+            插入的图片浮动方式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.SnapscreenActionName">
+            <summary>
+            执行上传截图的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.SnapscreenPathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.SnapscreenUrlPrefix">
+            <summary>
+            图片访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.SnapscreenInsertAlign">
+            <summary>
+            插入的图片浮动方式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherActionName">
+            <summary>
+            执行抓取远程图片的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherFieldName">
+            <summary>
+            提交的图片列表表单名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherPathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherUrlPrefix">
+            <summary>
+            图片访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherMaxSize">
+            <summary>
+            上传大小限制，单位B
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.CatcherAllowFiles">
+            <summary>
+            抓取图片格式显示
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoActionName">
+            <summary>
+            执行上传视频的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoFieldName">
+            <summary>
+            提交的视频表单名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoPathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoUrlPrefix">
+            <summary>
+            视频访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoMaxSize">
+            <summary>
+            上传大小限制，单位B，默认100MB
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.VideoAllowFiles">
+            <summary>
+            上传视频格式显示
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileActionName">
+            <summary>
+            controller里,执行上传视频的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileFieldName">
+            <summary>
+            提交的文件表单名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FilePathFormat">
+            <summary>
+            上传保存路径,可以自定义保存路径和文件名格式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileUrlPrefix">
+            <summary>
+            文件访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileMaxSize">
+            <summary>
+            上传大小限制，单位B，默认50MB
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileAllowFiles">
+            <summary>
+            上传文件格式显示
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerActionName">
+            <summary>
+            执行图片管理的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerListPath">
+            <summary>
+            指定要列出图片的目录
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerListSize">
+            <summary>
+            每次列出文件数量
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerUrlPrefix">
+            <summary>
+            图片访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerInsertAlign">
+            <summary>
+            插入的图片浮动方式
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.ImageManagerAllowFiles">
+            <summary>
+            列出的文件类型
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileManagerActionName">
+            <summary>
+            执行文件管理的action名称
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileManagerListPath">
+            <summary>
+            指定要列出文件的目录
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileManagerUrlPrefix">
+            <summary>
+            文件访问路径前缀
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileManagerListSize">
+            <summary>
+            每次列出文件数量
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UEditorOptions.FileManagerAllowFiles">
+            <summary>
+            列出的文件类型
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UIOptions.DataTableOptions.RPP">
+            <summary>
+            默认列表行数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UIOptions.ComboBoxOptions.DefaultEnableSearch">
+            <summary>
+            默认允许ComboBox搜索
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UIOptions.DateTimeOptions.DefaultReadonly">
+            <summary>
+            默认开启DateTime只读
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ConfigOptions.UIOptions.SearchPanelOptions.DefaultExpand">
+            <summary>
+            默认展开SearchPanel内容
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DFS">
+            <summary>
+            DFS
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFS.StorageMaxConnection">
+            <summary>
+            StorageMaxConnection
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFS.TrackerMaxConnection">
+            <summary>
+            TrackerMaxConnection
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFS.ConnectionTimeout">
+            <summary>
+            ConnectionTimeout
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFS.ConnectionLifeTime">
+            <summary>
+            ConnectionLifeTime
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFS.Trackers">
+            <summary>
+            Trackers
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DFSTracker">
+            <summary>
+            DFSTracker
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFSTracker.IP">
+            <summary>
+            IP
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DFSTracker.Port">
+            <summary>
+            Port
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.KV">
+            <summary>
+            KV
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.KV.Key">
+            <summary>
+            Key
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.KV.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FrameworkContext">
+            <summary>
+            FrameworkContext
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FrameworkContext.#ctor">
+            <summary>
+            FrameworkContext
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FrameworkContext.#ctor(System.String)">
+            <summary>
+            FrameworkContext
+            </summary>
+            <param name="cs"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FrameworkContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            OnModelCreating
+            </summary>
+            <param name="modelBuilder"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.FrameworkContext.DataInit(System.Object,System.Boolean)">
+            <summary>
+            数据初始化
+            </summary>
+            <param name="allModules"></param>
+            <param name="IsSpa"></param>
+            <returns>返回true表示需要进行初始化数据操作，返回false即数据库已经存在或不需要初始化数据</returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EmptyContext.Commited">
+            <summary>
+            Commited
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EmptyContext.IsFake">
+            <summary>
+            IsFake
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EmptyContext.CSName">
+            <summary>
+            CSName
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.#ctor">
+            <summary>
+            FrameworkContext
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.#ctor(System.String)">
+            <summary>
+            FrameworkContext
+            </summary>
+            <param name="cs"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.AddEntity``1(``0)">
+            <summary>
+            将一个实体设为填加状态
+            </summary>
+            <param name="entity">实体</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.UpdateEntity``1(``0)">
+            <summary>
+            将一个实体设为修改状态
+            </summary>
+            <param name="entity">实体</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.UpdateProperty``1(``0,System.Linq.Expressions.Expression{System.Func{``0,System.Object}})">
+            <summary>
+            将一个实体的某个字段设为修改状态，用于只更新个别字段的情况
+            </summary>
+            <typeparam name="T">实体类</typeparam>
+            <param name="entity">实体</param>
+            <param name="fieldExp">要设定为修改状态的字段</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.UpdateProperty``1(``0,System.String)">
+            <summary>
+            UpdateProperty
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="entity"></param>
+            <param name="fieldName"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.DeleteEntity``1(``0)">
+            <summary>
+            将一个实体设定为删除状态
+            </summary>
+            <param name="entity">实体</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.CascadeDelete``1(``0)">
+            <summary>
+            CascadeDelete
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="entity"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.GetCoreType(System.Type)">
+            <summary>
+            GetCoreType
+            </summary>
+            <param name="t"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            OnModelCreating
+            </summary>
+            <param name="modelBuilder"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.OnConfiguring(Microsoft.EntityFrameworkCore.DbContextOptionsBuilder)">
+            <summary>
+            OnConfiguring
+            </summary>
+            <param name="optionsBuilder"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.DataInit(System.Object,System.Boolean)">
+            <summary>
+            数据初始化
+            </summary>
+            <param name="allModules"></param>
+            <param name="IsSpa"></param>
+            <returns>返回true表示需要进行初始化数据操作，返回false即数据库已经存在或不需要初始化数据</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.RunSP(System.String,System.Object[])">
+            <summary>
+            执行存储过程，返回datatable结果集
+            </summary>
+            <param name="command">存储过程名称</param>
+            <param name="paras">存储过程参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EmptyContext.Run(System.String,System.Data.CommandType,System.Object[])">
+            <summary>
+            执行存储过程或Sql语句返回DataTable
+            </summary>
+            <param name="sql">存储过程名称或Sql语句</param>
+            <param name="commandType">命令类型</param>
+            <param name="paras">参数</param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ColumnFormatTypeEnum">
+            <summary>
+            列表操作列类型
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DBTypeEnum">
+            <summary>
+            数据库类型
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.PageModeEnum">
+            <summary>
+            页面显示方式
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.TabModeEnum">
+            <summary>
+            Tab页的显示方式
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ButtonTypesEnum">
+            <summary>
+            按钮
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.RedirectTypesEnum">
+            <summary>
+            按钮
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DateTimeTypeEnum">
+            <summary>
+            日期类型
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.DateTimeTypeEnum.Date">
+            <summary>
+            日期选择器
+            可选择：年、月、日
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.DateTimeTypeEnum.DateTime">
+            <summary>
+            日期时间选择器
+            可选择：年、月、日、时、分、秒
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.DateTimeTypeEnum.Year">
+            <summary>
+            年选择器
+            只提供年列表选择
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.DateTimeTypeEnum.Month">
+            <summary>
+            年月选择器
+            只提供年、月选择
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.DateTimeTypeEnum.Time">
+            <summary>
+            时间选择器
+            只提供时、分、秒选择
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ChartEnum">
+            <summary>
+            图形枚举
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ChartValueType">
+            <summary>
+            图形统计值类型
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.PartitionType">
+            <summary>
+            图形统计分区类型
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ConfigExtension.WTMConfig(Microsoft.Extensions.Configuration.IConfigurationBuilder,Microsoft.Extensions.Hosting.IHostEnvironment,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="configBuilder"></param>
+            <param name="env"></param>
+            <param name="jsonFileDir"></param>
+            <param name="jsonFileName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.CurrentDirectoryHelpers">
+            <summary>
+            解决IIS InProgress下CurrentDirectory获取错误的问题
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.DCExtension">
+            <summary>
+            DC相关扩展函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetTreeSelectListItems``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Linq.Expressions.Expression{System.Func{``0,System.String}},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Linq.Expressions.Expression{System.Func{``0,System.String}},System.Linq.Expressions.Expression{System.Func{``0,System.String}},System.Linq.Expressions.Expression{System.Func{``0,System.String}},System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}},System.Boolean,System.Boolean)">
+            <summary>
+            查询数据源，并转化成TreeSelectListItem列表
+            </summary>
+            <typeparam name="T">数据源类型</typeparam>
+            <param name="baseQuery">基础查询</param>
+            <param name="wtmcontext">wtm context</param>
+            <param name="textField">表达式用来获取Text字段对应的值</param>
+            <param name="valueField">表达式用来获取Value字段对应的值，不指定则默认使用Id字段</param>
+            <param name="iconField">表达式用来获取icon字段对应的值</param>
+            <param name="urlField">表达式用来获取Url字段对应的值</param>
+            <param name="tagField">表达式用来获取Tag字段对应的值</param>
+            <param name="expandField">表达式用来获取Expanded字段对应的值，指示节点是否展开</param>
+            <param name="ignorDataPrivilege">忽略数据权限判断</param>
+            <param name="SortByName">是否根据Text字段排序，默认为是</param>
+            <returns>SelectListItem列表</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetSelectListItems``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Linq.Expressions.Expression{System.Func{``0,System.String}},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean,System.Boolean)">
+            <summary>
+            查询数据源，并转化成SelectListItem列表
+            </summary>
+            <typeparam name="T">数据源类型</typeparam>
+            <param name="baseQuery">基础查询</param>
+            <param name="wtmcontext">Wtm Context</param>
+            <param name="textField">SelectListItem中Text字段对应的值</param>
+            <param name="valueField">SelectListItem中Value字段对应的值，默认为Id列</param>
+            <param name="ignorDataPrivilege">忽略数据权限判断</param>
+            <param name="SortByName">是否根据Text字段排序，默认为是</param>
+            <returns>SelectListItem列表</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.AppendSelfDPWhere``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.SimpleDataPri})">
+            <summary>
+            拼接本表的数据权限过滤
+            </summary>
+            <typeparam name="T">数据类</typeparam>
+            <param name="query">源query</param>
+            <param name="wtmcontext">Wtm context</param>
+            <param name="dps">数据权限列表</param>
+            <returns>拼接好where条件的query</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.DPWhere``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            为查询语句添加关联表的权限过滤
+            </summary>
+            <typeparam name="T">源数据类</typeparam>
+            <param name="baseQuery">源Query</param>
+            <param name="wtmcontext">wtm context</param>
+            <param name="IdFields">关联表外键</param>
+            <returns>修改后的查询语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.CheckWhere``2(System.Linq.IQueryable{``0},``1,System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}})">
+            <summary>
+            val不为空时，附加查询条件
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="S"></typeparam>
+            <param name="baseQuery"></param>
+            <param name="val"></param>
+            <param name="where"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.WhereIf``1(System.Linq.IQueryable{``0},System.Nullable{System.Boolean},System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}})">
+            <summary>
+            条件为true时，附加查询条件
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="baseQuery"></param>
+            <param name="val">bool?</param>
+            <param name="where"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetFKName``1(WalkingTec.Mvvm.Core.IDataContext,System.String)">
+            <summary>
+            通过模型和模型的某个List属性的名称来判断List的字表中关联到主表的主键名称
+            </summary>
+            <typeparam name="T">主表Model</typeparam>
+            <param name="self">DataContext</param>
+            <param name="listFieldName">主表中的子表List属性名称</param>
+            <returns>主键名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetFKName(WalkingTec.Mvvm.Core.IDataContext,System.Type,System.String)">
+            <summary>
+            通过模型和模型的某个List属性的名称来判断List的字表中关联到主表的主键名称
+            </summary>
+            <param name="self">DataContext</param>
+            <param name="sourceType">主表model类型</param>
+            <param name="listFieldName">主表中的子表List属性名称</param>
+            <returns>主键名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetFKName2``1(WalkingTec.Mvvm.Core.IDataContext,System.String)">
+            <summary>
+            通过子表模型和模型关联到主表的属性名称来判断该属性对应的主键名称
+            </summary>
+            <typeparam name="T">子表Model</typeparam>
+            <param name="self">DataContext</param>
+            <param name="FieldName">关联主表的属性名称</param>
+            <returns>主键名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.GetFKName2(WalkingTec.Mvvm.Core.IDataContext,System.Type,System.String)">
+            <summary>
+            通过模型和模型关联到主表的属性名称来判断该属性对应的主键名称
+            </summary>
+            <param name="self">DataContext</param>
+            <param name="sourceType">子表model类型</param>
+            <param name="FieldName">关联主表的属性名称</param>
+            <returns>主键名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.BeginTransaction(WalkingTec.Mvvm.Core.IDataContext)">
+            <summary>
+            开始一个事务，当使用同一IDataContext时，嵌套的两个事务不会引起冲突，当嵌套的事务执行时引起的异常会通过回滚方法向上层抛出异常
+            </summary>
+            <param name="self">DataContext</param>
+            <returns>可用的事务实例</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DCExtension.BeginTransaction(WalkingTec.Mvvm.Core.IDataContext,System.Data.IsolationLevel)">
+            <summary>
+            开始一个事务，当使用同一IDataContext时，嵌套的两个事务不会引起冲突，当嵌套的事务执行时引起的异常会通过回滚方法向上层抛出异常
+            </summary>
+            <param name="self">DataContext</param>
+            <param name="isolationLevel"></param>
+            <returns>可用的事务实例</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension">
+            <summary>
+            树形结构Model的扩展函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension.GetAllChildren``1(``0,System.Func{``0,System.Object})">
+            <summary>
+            获取一个父节点下的所有子节点，包括子节点的子节点
+            </summary>
+            <typeparam name="T">树形结构类</typeparam>
+            <param name="self">树形结构实例</param>
+            <param name="order">排序字段，可为空</param>
+            <returns>树形结构列表，包含所有子节点</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension.GetAllChildrenIDs``1(``0,WalkingTec.Mvvm.Core.IDataContext,System.Collections.Generic.List{System.Guid})">
+            <summary>
+            查询数据库，根据某个节点ID递归获取其下所有级别的子节点ID
+            </summary>
+            <typeparam name="T">树形结构类</typeparam>
+            <param name="self">树形结构实例</param>
+            <param name="dc">dc</param>
+            <param name="subids">子节点ID列表</param>
+            <returns>所有级别子节点ID</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension.FlatTree``1(System.Collections.Generic.List{``0},System.Func{``0,System.Object})">
+            <summary>
+            将树形结构列表转变为标准列表
+            </summary>
+            <typeparam name="T">树形结构类</typeparam>
+            <param name="self">树形结构实例</param>
+            <param name="order">排序字段，可以为空</param>
+            <returns>返回标准列表，所有节点都在同一级上</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension.FlatTreeSelectList(System.Collections.Generic.IEnumerable{WalkingTec.Mvvm.Core.TreeSelectListItem},System.Func{WalkingTec.Mvvm.Core.TreeSelectListItem,System.Object})">
+            <summary>
+            将树形结构列表转变为标准列表
+            </summary>
+            <param name="self">树形结构实例</param>
+            <param name="order">排序字段，可以为空</param>
+            <returns>返回标准列表，所有节点都在同一级上</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ITreeDataExtension.GetTreeSelectChildren(WalkingTec.Mvvm.Core.TreeSelectListItem,System.Func{WalkingTec.Mvvm.Core.TreeSelectListItem,System.Object})">
+            <summary>
+            获取TreeSelect节点下所有子节点
+            </summary>
+            <param name="self"></param>
+            <param name="order"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ListExtension.ToListItems``1(System.Collections.Generic.List{``0},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Linq.Expressions.Expression{System.Func{``0,System.Boolean}})">
+            <summary>
+            将数据的List转化为下拉菜单数据List
+            </summary>
+            <typeparam name="T">源数据类</typeparam>
+            <param name="self">源数据List</param>
+            <param name="textField">指向text字段的表达式</param>
+            <param name="valueField">指向value字段的表达式</param>
+            <param name="selectedCondition">默认被选中的条件</param>
+            <returns>下拉菜单数据List</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ListVMExtension.GetDataJson``1(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,WalkingTec.Mvvm.Core.BaseSearcher},System.Boolean,System.Boolean)">
+            <summary>
+            获取Jason格式的列表数据
+            </summary>
+            <param name="self">是否需要对数据进行Json编码</param>
+            <param name="returnColumnObject">不在后台进行ColumnFormatInfo的转化，而是直接输出ColumnFormatInfo的json结构到前端，由前端处理，默认False</param>
+            <param name="enumToString"></param>
+            <returns>Json格式的数据</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ListVMExtension.GetSingleDataJson``1(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,WalkingTec.Mvvm.Core.BaseSearcher},System.Object,System.Boolean,System.Int32,System.Boolean)">
+            <summary>
+            生成单条数据的Json格式
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="obj">数据</param>
+            <param name="returnColumnObject">不在后台进行ColumnFormatInfo的转化，而是直接输出ColumnFormatInfo的json结构到前端，由前端处理，默认False</param>
+            <param name="index">index</param>
+            <param name="enumToString"></param>
+            <returns>Json格式的数据</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.ListVMExtension.GetJson``1(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,WalkingTec.Mvvm.Core.BaseSearcher},System.Boolean,System.Boolean,System.Func{System.Collections.Generic.Dictionary{System.String,System.Object}})">
+            <summary>
+            Get json format string of ListVM's search result
+            </summary>
+            <typeparam name="T">Model type</typeparam>
+            <param name="self">a listvm</param>
+            <param name="PlainText">true to return plain text, false to return formated html, such as checkbox,buttons ...</param>
+            <param name="enumToString">use enum display name</param>
+            <param name="func">other key,value needed to be returned</param>
+            <returns>json string</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.MenuExtension.RemoveEmptyMenu(System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.LayUIMenu})">
+            <summary>
+            RemoveEmptyMenu
+            </summary>
+            <param name="menus"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.PagedListExtension.MakeGridColumn``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},WalkingTec.Mvvm.Core.ColumnFormatCallBack{``0},System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean,System.Boolean,System.Func{``0,System.String},System.Func{``0,System.String})">
+            <summary>
+            生成GridColumn
+            </summary>
+            <typeparam name="T">继承自TopBasePoco的类</typeparam>
+            <typeparam name="V">继承自ISearcher的类</typeparam>
+            <param name="self">self</param>
+            <param name="ColumnExp">指向T中字段的表达式</param>
+            <param name="Format">格式化显示内容的委托函数，函数接受两个参数，第一个是整行数据，第二个是所选列的数据</param>
+            <param name="Header">表头名称</param>
+            <param name="Width">列宽</param>
+            <param name="Flex">是否填充</param>
+            <param name="AllowMultiLine">是否允许多行</param>
+            <param name="NeedGroup">是否需要分组</param>
+            <param name="ForeGroundFunc">设置前景色的委托函数</param>
+            <param name="BackGroundFunc">设置背景色的委托函数</param>
+            <returns>返回设置好的GridColumn类的实例</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper">
+            <summary>
+            DateTime Helper
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper.WeekDays(System.Int32,System.Int32,System.DateTime@,System.DateTime@)">
+            <summary>
+            获取 指定的一周所在年份 的开始及结束时间
+            </summary>
+            <param name="yearNum">所在年份</param>
+            <param name="weekOfYear">周数</param>
+            <param name="startDay">指定周开始时间</param>
+            <param name="endDay">指定周结束时间</param>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper.Jan1st1970">
+            <summary>
+            UTC 1970/01/01 00:00:00
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper.ToMilliseconds(System.DateTime)">
+            <summary>
+            时间戳 ms
+            </summary>
+            <param name="self"></param>
+            <returns>返回标准时间戳 单位 毫秒 注：从 1970/01/01 00:00:00 开始</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper.ToMicroseconds(System.DateTime)">
+            <summary>
+            时间戳 microsecond
+            </summary>
+            <param name="self"></param>
+            <returns>返回标准时间戳 单位 微秒 注：从 1970/01/01 00:00:00 开始</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.DateTimeHelper.WeekDays(System.DateTime,System.DateTime@,System.DateTime@)">
+            <summary>
+            获取当前时间所在周的开始及结束时间
+            </summary>
+            <param name="self"></param>
+            <param name="startDay">指定周开始时间</param>
+            <param name="endDay">指定周结束时间</param>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.Extensions.DistributedCacheExtensions.SPLIT_CHAR">
+            <summary>
+            CachingKey 分割符
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.EnumExtension">
+            <summary>
+            枚举扩展函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.EnumExtension.ToListItems(System.Type,System.Object,System.Boolean)">
+            <summary>
+            将枚举类型转化为下拉列表
+            </summary>
+            <param name="self">枚举类型</param>
+            <param name="value">value</param>
+            <param name="pleaseSelect">pleaseSelect</param>
+            <returns>下拉菜单数据列表</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.StringExtension">
+            <summary>
+            字符串辅助类
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.StringExtension.GetIdByName(System.String)">
+            <summary>
+            根据名字获取Id形式
+            </summary>
+            <param name="fieldName">名字</param>
+            <returns>将[].转换成_形式的Id</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.StringExtension.CorrectUrl(System.String)">
+            <summary>
+            格式化URL
+            </summary>
+            <param name="url">初始url</param>
+            <returns>格式化后的url</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.StringExtension.ToSepratedString``2(System.Collections.Generic.IEnumerable{``0},System.Linq.Expressions.Expression{System.Func{``0,``1}},System.Func{``1,System.String},System.String)">
+            <summary>
+            将数据列表转化为逗号分隔的字符串
+            </summary>
+            <typeparam name="T">源数据类</typeparam>
+            <typeparam name="V">文本字段</typeparam>
+            <param name="self">源数据List</param>
+            <param name="textField">要拼接的文本字段</param>
+            <param name="Format">转化文本字段的表达式</param>
+            <param name="seperator">分隔符，默认为逗号</param>
+            <returns>转化后的字符串</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.SystemExtension">
+            <summary>
+            System Extension
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.SystemExtension.GetCleanCrudVM(System.Object)">
+            <summary>
+            将CrudVM中Entity的关联字段设为空并返回一个新的CrudVM
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Extensions.TypeExtension">
+            <summary>
+            Type的扩展函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsGeneric(System.Type,System.Type)">
+            <summary>
+            判断是否是泛型
+            </summary>
+            <param name="self">Type类</param>
+            <param name="innerType">泛型类型</param>
+            <returns>判断结果</returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsNullable(System.Type)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsList(System.Type)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsListOf``1(System.Type)" -->
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsEnum(System.Type)">
+            <summary>
+            判断是否为枚举
+            </summary>
+            <param name="self">Type类</param>
+            <returns>判断结果</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsEnumOrNullableEnum(System.Type)">
+            <summary>
+            判断是否为枚举或者可空枚举
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsPrimitive(System.Type)">
+            <summary>
+            判断是否为值类型
+            </summary>
+            <param name="self">Type类</param>
+            <returns>判断结果</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Extensions.TypeExtension.IsBoolOrNullableBool(System.Type)">
+            <summary>
+            判断是否是 bool or bool?类型
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GlobalData">
+            <summary>
+            应用全局缓存
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GlobalData.AllAssembly">
+            <summary>
+            程序集
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GlobalData.AllAccessUrls">
+            <summary>
+            可访问的url地址
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GlobalData.AllModule">
+            <summary>
+            模块
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GlobalData.SetMenuGetFunc(System.Func{System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.SimpleMenu}})">
+            <summary>
+            设置菜单委托
+            </summary>
+            <param name="func"></param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum">
+            <summary>
+            列表动作类型
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum.NoId">
+            <summary>
+            不需要传递Id
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum.SingleId">
+            <summary>
+            只传递一个Id
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum.MultiIds">
+            <summary>
+            传递多个Id
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum.SingleIdWithNull">
+            <summary>
+            只传递一个Id，但 Id 可能为null
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridActionParameterTypesEnum.MultiIdWithNull">
+            <summary>
+            传递多个 Id 或 null
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridActionStandardTypesEnum">
+            <summary>
+            标准列表动作
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridAction">
+            <summary>
+            列表动作类，负责处理列表动作条中的动作按钮
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ButtonId">
+            <summary>
+            按钮Id，一般不需要设定，系统会自动生成唯一Id。如果设定请确保 Id 的唯一性
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.Name">
+            <summary>
+            按钮名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.DialogTitle">
+            <summary>
+            弹出窗口的标题
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.OnClickFunc">
+            <summary>
+            如果不为null，则只运行这个变量设定的script，其他的属性都不起作用
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ShowInRow">
+            <summary>
+            是否在每行都显示
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.HideOnToolBar">
+            <summary>
+            是否在工具栏上隐藏按钮
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.BindVisiableColName">
+            <summary>
+            bind to a column name to deside whether or not to show this action
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ButtonClass">
+            <summary>
+            additional css class of button
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.Max">
+            <summary>
+            if the dialog need to be maximax
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.IsDownload">
+            <summary>
+            If this action is to download a file
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.Area">
+            <summary>
+            动作的Area
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ControllerName">
+            <summary>
+            动作的Controller
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ActionName">
+            <summary>
+            动作的Action
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.IsRedirect">
+            <summary>
+            是否跳转到新页面
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.PromptMessage">
+            <summary>
+            弹出问询框
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ParameterType">
+            <summary>
+            动作类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.Resizable">
+            <summary>
+            是否可以resizable
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.IconCls">
+            <summary>
+            动作图标css
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.QueryString">
+            <summary>
+            动作的QueryString
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.DialogWidth">
+            <summary>
+            弹出窗口的宽度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.DialogHeight">
+            <summary>
+            弹出窗口的高度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.ShowDialog">
+            <summary>
+            是否需要弹出窗口
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridAction.SubActions">
+            <summary>
+            如果设定了SubActions，则代表需要用SplitButton的形式展示，主GridAction将不起作用
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridActionExtensions">
+            <summary>
+            GridActionExtension
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.MakeStandardAction``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.String,WalkingTec.Mvvm.Core.GridActionStandardTypesEnum,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.String,System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            创建标准动作
+            </summary>
+            <typeparam name="T">继承自TopBasePoco的类</typeparam>
+            <typeparam name="V">继承自ISearcher的类</typeparam>
+            <param name="self">self</param>
+            <param name="controllerName">动作的Controller</param>
+            <param name="standardType">标准动作类型</param>
+            <param name="dialogTitle">弹出窗口的标题，可为空，代表使用默认文字</param>
+            <param name="areaName">域名</param>
+            <param name="dialogWidth">弹出窗口的宽度</param>
+            <param name="dialogHeight">弹出窗口的高度</param>
+            <param name="name">按钮显示的文字</param>
+            <param name="buttonId">Button的id  默认自动生成</param>
+            <param name="whereStr">whereStr</param>
+            <returns>列表动作</returns>
+            <remarks>
+            根据标准动作类型，创建默认属性的标准动作
+            </remarks>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.MakeAction``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.String,System.String,System.String,System.String,WalkingTec.Mvvm.Core.GridActionParameterTypesEnum,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            创建标准动作
+            </summary>
+            <typeparam name="T">继承自TopBasePoco的类</typeparam>
+            <typeparam name="V">继承自ISearcher的类</typeparam>
+            <param name="self">self</param>
+            <param name="controllerName">动作的Controller</param>
+            <param name="actionName">actionName</param>
+            <param name="name">动作名，默认为‘新建’</param>
+            <param name="dialogTitle">弹出窗口的标题</param>
+            <param name="paraType">paraType</param>
+            <param name="areaName">域名</param>
+            <param name="dialogWidth">弹出窗口的宽度</param>
+            <param name="dialogHeight">弹出窗口的高度</param>
+            <param name="buttonId">Button的id  默认自动生成</param>
+            <param name="whereStr">whereStr</param>
+            <returns>列表动作</returns>
+            <remarks>
+            根据标准动作类型，创建默认属性的标准动作
+            </remarks>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.MakeStandardExportAction``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.String,System.Boolean,System.Nullable{WalkingTec.Mvvm.Core.ExportEnum},System.Collections.Generic.KeyValuePair{System.String,System.String}[])">
+            <summary>
+            创建标准导出按钮
+            </summary>
+            <typeparam name="T">继承自TopBasePoco的类</typeparam>
+            <typeparam name="V">继承自ISearcher的类</typeparam>
+            <param name="self">self</param>
+            <param name="gridid">vmGuid</param>
+            <param name="MustSelect"></param>
+            <param name="exportType">导出类型  默认null，支持所有导出</param>
+            <param name="param">参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetMax(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            Set the dialog to be maximized
+            </summary>
+            <param name="self"></param>
+            <param name="Max"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetButtonClass(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            Set the dialog to be maximized
+            </summary>
+            <param name="self"></param>
+            <param name="buttonclass">button class.
+            Some of the layui defined class to control color:
+            layui-btn-primary
+            layui-btn-normal
+            layui-btn-warm
+            layui-btn-danger
+            </param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetIsDownload(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            Set the dialog to be maximized
+            </summary>
+            <param name="self"></param>
+            <param name="isDownload"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetPromptMessage(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            Set prompt message
+            </summary>
+            <param name="self"></param>
+            <param name="msg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetShowInRow(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            是否在每行都显示
+            </summary>
+            <param name="self"></param>
+            <param name="showInRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetHideOnToolBar(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            是否在工具栏上隐藏按钮
+            </summary>
+            <param name="self"></param>
+            <param name="hideOnToolBar"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetSubActions(WalkingTec.Mvvm.Core.GridAction,System.Collections.Generic.List{WalkingTec.Mvvm.Core.GridAction})">
+            <summary>
+            把按钮当作容器,添加按钮的子按钮
+            </summary>
+            <param name="self"></param>
+            <param name="subActions">子按钮</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtensions.SetWhereStr(WalkingTec.Mvvm.Core.GridAction,System.String[])">
+            <summary>
+            如果按钮方式是SingleId或SingleIdWithNull，WhereStr里的字段也会被带入到url中传递过去
+            </summary>
+            <param name="self"></param>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridActionExtension">
+            <summary>
+            GridActionExtension
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetButtonId(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            按钮Id，一般不需要设定，系统会自动生成唯一Id。如果设定请确保 Id 的唯一性
+            </summary>
+            <param name="self"></param>
+            <param name="buttonId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetName(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            按钮名称
+            </summary>
+            <param name="self"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetDialogTitle(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            弹出窗口的标题
+            </summary>
+            <param name="self"></param>
+            <param name="dialogTitle"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetIconCls(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            动作图标css
+            </summary>
+            <param name="self"></param>
+            <param name="iconCls"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetArea(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            动作的Area
+            </summary>
+            <param name="self"></param>
+            <param name="area"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetControllerName(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            动作的Controller
+            </summary>
+            <param name="self"></param>
+            <param name="controllerName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetActionName(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            动作的Action
+            </summary>
+            <param name="self"></param>
+            <param name="actionName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetQueryString(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            动作的QueryString
+            </summary>
+            <param name="self"></param>
+            <param name="queryString"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetSize(WalkingTec.Mvvm.Core.GridAction,System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            弹出窗口的宽度、高度
+            </summary>
+            <param name="self"></param>
+            <param name="dialogWidth"></param>
+            <param name="dialogHeight"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetShowDialog(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            是否需要弹出窗口
+            </summary>
+            <param name="self"></param>
+            <param name="showDialog"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetIsRedirect(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            是否跳转到新页面
+            </summary>
+            <param name="self"></param>
+            <param name="isRedirect"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetParameterType(WalkingTec.Mvvm.Core.GridAction,WalkingTec.Mvvm.Core.GridActionParameterTypesEnum)">
+            <summary>
+            动作类型
+            </summary>
+            <param name="self"></param>
+            <param name="parameterType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetOnClickScript(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            如果不为null，则只运行这个变量设定的script，其他的属性都不起作用    
+            </summary>
+            <param name="self"></param>
+            <param name="onClickScript"></param>
+            <remarks>
+            如设置SetOnClickScript("test")，点击按钮时框架会调用页面上的javascript方法: function test(ids,datas){}
+            ids是勾选的id数组，datas是勾选的所有字段数组
+            </remarks>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetSubAction(WalkingTec.Mvvm.Core.GridAction,WalkingTec.Mvvm.Core.GridAction[])">
+            <summary>
+            如果设定了SubActions，则代表需要用SplitButton的形式展示，主GridAction将不起作用
+            </summary>
+            <param name="self"></param>
+            <param name="gridActions"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetNotResizable(WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            是否可以拖动改变弹出窗体大小
+            </summary>
+            <param name="self"></param>
+            <param name="resizable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridActionExtension.SetBindVisiableColName(WalkingTec.Mvvm.Core.GridAction,System.String)">
+            <summary>
+            设置一个布尔值的列名，当改列值为true的时候才显示本行的这个动作按钮
+            </summary>
+            <param name="self"></param>
+            <param name="colName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridColumn`1">
+            <summary>
+            列表列的定义
+            </summary>
+            <typeparam name="T">列表的数据源类</typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.ColumnType">
+            <summary>
+            表头类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Field">
+            <summary>
+            设定字段名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Title">
+            <summary>
+            标题名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Width">
+            <summary>
+            列宽
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Event">
+            <summary>
+            //监听单元格事件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Sort">
+            <summary>
+            是否允许排序
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Fixed">
+            <summary>
+            是否固定列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Align">
+            <summary>
+            对齐方式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.UnResize">
+            <summary>
+            是否可改变列宽
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Hide">
+            <summary>
+            隐藏列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.DisableExport">
+            <summary>
+            是否禁止导出此列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Children">
+            <summary>
+            子列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.ChildrenLength">
+            <summary>
+            底层子列数量
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.MaxChildrenCount">
+            <summary>
+            递归获取子列数量最大层的子列数量
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.MaxLevel">
+            <summary>
+            获取最大层数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.ColumnExp">
+            <summary>
+            ColumnExp
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.MaxDepth">
+            <summary>
+            最大深度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.FieldType">
+            <summary>
+            获取值域类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.NeedGroup">
+            <summary>
+            本列是否需要分组
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.AllowMultiLine">
+            <summary>
+            是否允许换行
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Flex">
+            <summary>
+            设置某列是否应该尽量充满
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.Format">
+            <summary>
+            列内容的格式化函数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.ForeGroundFunc">
+            <summary>
+            本列前景色函数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.BackGroundFunc">
+            <summary>
+            本列背景色函数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.GridColumn`1.BottomChildren">
+            <summary>
+            获取最底层的子列
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.GetForeGroundColor(System.Object)">
+            <summary>
+            根据设置前景色的函数返回前景色
+            </summary>
+            <param name="source">源数据</param>
+            <returns>前景色</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.GetBackGroundColor(System.Object)">
+            <summary>
+            根据设置背景色的函数返回背景色
+            </summary>
+            <param name="source">源数据</param>
+            <returns>背景色</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.GetText(System.Object,System.Boolean)">
+            <summary>
+            获取单元格要输出的内容
+            </summary>
+            <param name="source">源数据</param>
+            <param name="needFormat">是否使用format</param>
+            <returns>Html内容</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.GetHeader">
+            <summary>
+            获取列头内容
+            </summary>
+            <returns>Html内容</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.#ctor">
+            <summary>
+            默认构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumn`1.#ctor(System.Linq.Expressions.Expression{System.Func{`0,System.Object}},WalkingTec.Mvvm.Core.ColumnFormatCallBack{`0},System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean,System.Boolean,System.Func{`0,System.String},System.Func{`0,System.String},System.Boolean)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="ColumnExp"></param>
+            <param name="Format"></param>
+            <param name="Header"></param>
+            <param name="Width"></param>
+            <param name="Flex"></param>
+            <param name="AllowMultiLine"></param>
+            <param name="NeedGroup"></param>
+            <param name="ForeGroundFunc"></param>
+            <param name="BackGroundFunc"></param>
+            <param name="sortable"></param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridColumnExtension">
+            <summary>
+            GridColumnExtension
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.GetAllBottomColumns``1(System.Collections.Generic.IEnumerable{WalkingTec.Mvvm.Core.IGridColumn{``0}})">
+            <summary>
+            GetAllBottomColumns
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetId``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.String)">
+            <summary>
+            Id
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetHeader``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.String)">
+            <summary>
+            列头
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="header"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetNeedGroup``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            本列是否需要分组
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="needGroup"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetWidth``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Nullable{System.Int32})">
+            <summary>
+            列宽
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="width"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetAllowMultiLine``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            是否允许换行
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="allowMultiLine"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetFlex``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Nullable{System.Int32})">
+            <summary>
+            设置某列是否应该尽量充满
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="flex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetFormat``1(WalkingTec.Mvvm.Core.GridColumn{``0},WalkingTec.Mvvm.Core.ColumnFormatCallBack{``0})">
+            <summary>
+            列内容的格式化函数
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="format"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetColumnExp``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Linq.Expressions.Expression{System.Func{``0,System.Object}})">
+            <summary>
+            计算列值的表达式
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="columnExp"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetChildren``1(WalkingTec.Mvvm.Core.GridColumn{``0},WalkingTec.Mvvm.Core.GridColumn{``0}[])">
+            <summary>
+            子列
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="childrens"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetForeGroundFunc``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Func{``0,System.String})">
+            <summary>
+            本列前景色函数
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="foreGroundFunc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetBackGroundFunc``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Func{``0,System.String})">
+            <summary>
+            本列背景色函数
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="backGroundFunc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetShowTotal``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            设置本列是否显示汇总
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="show">是否显示</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridColumnExtension.SetDisableExport``1(WalkingTec.Mvvm.Core.GridColumn{``0})">
+            <summary>
+            设置禁止导出此列数据
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridHeaderExtension">
+            <summary>
+            GridColumn Extension
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.MakeGridHeader``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Nullable{System.Int32})">
+            <summary>
+            创建表头
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="V"></typeparam>
+            <param name="self"></param>
+            <param name="columnExp">绑定猎头表达式</param>
+            <param name="width">宽度</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.MakeGridHeaderSpace``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1})">
+            <summary>
+            创建一个间隙列
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="V"></typeparam>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.MakeGridHeaderParent``2(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,``1},System.String)">
+            <summary>
+            创建一个父级表头
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="V"></typeparam>
+            <param name="self"></param>
+            <param name="title">标题</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetField``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.String)">
+            <summary>
+            设定字段名
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="field">字段名的设定非常重要，是表格数据列的唯一标识，默认属性对应的名字</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetTitle``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.String)">
+            <summary>
+            设定标题名称
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="title">即表头各列的标题，默认属性对应的 DisplayName 或 属性名 </param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetWidth``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Int32)">
+            <summary>
+            设定列宽
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="width">列宽的设定也通常是必须的（“特殊列”除外，如：复选框列、工具列等），它关系到表格的整体美观程度。</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetEvent``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.String)">
+            <summary>
+            单元格事件名称
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="eEvent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetSort``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            设定是否允许排序 (ASCII码排序)
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="sort">如果设置 true，则在对应的表头显示排序icon，从而对列开启排序功能。</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetFixed``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Nullable{WalkingTec.Mvvm.Core.GridColumnFixedEnum})">
+            <summary>
+            设定是否固定列
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="fixed">如果设置 Left 或 Right，则对应的列将会被固定在左或右，不随滚动条而滚动。</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetAlign``1(WalkingTec.Mvvm.Core.GridColumn{``0},WalkingTec.Mvvm.Core.GridColumnAlignEnum)">
+            <summary>
+            设定对齐方式
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="align"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetHide``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            是否隐藏
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="hide"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetUnResize``1(WalkingTec.Mvvm.Core.GridColumn{``0},System.Boolean)">
+            <summary>
+            设定列宽不可改变
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="unresize"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.GridHeaderExtension.SetEditType``1(WalkingTec.Mvvm.Core.GridColumn{``0},WalkingTec.Mvvm.Core.EditTypeEnum,System.Collections.Generic.List{WalkingTec.Mvvm.Core.ComboSelectListItem},WalkingTec.Mvvm.Core.DateTimeTypeEnum,System.Boolean)">
+            <summary>
+            设定单元格编辑类型
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="editType">单元格编辑类型</param>
+            <param name="listitems">listitems</param>
+            <param name="dateType"></param>
+            <param name="readOnly"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridColumnFixedEnum">
+            <summary>
+            Grid Column Content Fixed Enum
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnFixedEnum.Left">
+            <summary>
+            规定在左侧
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnFixedEnum.Right">
+            <summary>
+            规定在右侧
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.EditTypeEnum">
+            <summary>
+            Grid Column Edit Type Enum
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridColumnAlignEnum">
+            <summary>
+            Grid Column Content Align Enum
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnAlignEnum.Center">
+            <summary>
+            Center
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnAlignEnum.Left">
+            <summary>
+            Left
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnAlignEnum.Right">
+            <summary>
+            Right
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.GridColumnTypeEnum">
+            <summary>
+            Grid Column Type Enum
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnTypeEnum.Normal">
+            <summary>
+            正常列
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnTypeEnum.Space">
+            <summary>
+            空列
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.GridColumnTypeEnum.Action">
+            <summary>
+            操作列
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IGridColumn`1">
+            <summary>
+            IGridColumn
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.ColumnType">
+            <summary>
+            表头类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Field">
+            <summary>
+            设定字段名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Title">
+            <summary>
+            标题名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Width">
+            <summary>
+            列宽
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Event">
+            <summary>
+            //监听单元格事件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Sort">
+            <summary>
+            是否允许排序
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Fixed">
+            <summary>
+            是否固定列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Align">
+            <summary>
+            对齐方式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.UnResize">
+            <summary>
+            是否可改变列宽
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Hide">
+            <summary>
+            隐藏列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.ShowTotal">
+            <summary>
+            是否显示汇总
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Children">
+            <summary>
+            子列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.ChildrenLength">
+            <summary>
+            底层子列数量
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.MaxChildrenCount">
+            <summary>
+            最大子列数量
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.MaxLevel">
+            <summary>
+            多表头的最大层数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.BottomChildren">
+            <summary>
+            最下层列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.MaxDepth">
+            <summary>
+            最大深度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.NeedGroup">
+            <summary>
+            是否需要分组
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.AllowMultiLine">
+            <summary>
+            是否允许多行
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IGridColumn`1.Flex">
+            <summary>
+            是否填充
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IGridColumn`1.GetText(System.Object,System.Boolean)">
+            <summary>
+            获取内容
+            </summary>
+            <param name="source">源数据</param>
+            <param name="needFormat">是否适用format</param>
+            <returns>内容</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IGridColumn`1.GetForeGroundColor(System.Object)">
+            <summary>
+            获取前景色
+            </summary>
+            <param name="source">源数据</param>
+            <returns>前景色</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IGridColumn`1.GetBackGroundColor(System.Object)">
+            <summary>
+            获取背景色
+            </summary>
+            <param name="source">源数据</param>
+            <returns>背景色</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.EntityHelper">
+            <summary>
+            DataTable和Entity之间转换的辅助类
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EntityHelper.GetEntityList``1(System.Data.DataTable)">
+            <summary>
+            根据DataTable获取Entity列表
+            </summary>
+            <typeparam name="T">Entity类型</typeparam>
+            <param name="table">DataTable</param>
+            <returns>Entity列表</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EntityHelper.ToDataSet``1(System.Collections.Generic.List{``0})">
+            <summary>
+            实体类转换成DataSet
+            </summary>
+            <param name="modelList">实体类列表</param>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EntityHelper.ToDataTable``1(System.Collections.Generic.List{``0})">
+            <summary>
+            实体类转换成DataTable
+            </summary>
+            <param name="modelList">实体类列表</param>
+            <returns>DataTable</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.EntityHelper.CreateData``1(``0)">
+            <summary>
+            根据实体类得到表结构
+            </summary>
+            <param name="model">实体类</param>
+            <returns>DataTable</returns>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.PasswordStrength.Weak">
+            <summary>
+            弱口令
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.PasswordStrength.Medium">
+            <summary>
+            中等强度
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.PasswordStrength.Strong">
+            <summary>
+            强密码
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.PropertyHelper">
+            <summary>
+            属性辅助类
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyName(System.Linq.Expressions.Expression,System.Boolean)">
+            <summary>
+            获取属性名
+            </summary>
+            <param name="expression">属性表达式</param>
+            <param name="getAll">是否获取全部级别名称，比如a.b.c</param>
+            <returns>属性名</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyId(System.Linq.Expressions.Expression,System.Boolean)">
+            <summary>
+            获取属性名的Id形式，将属性名中的.转换为_，适合作为HTML中的Id使用
+            </summary>
+            <param name="expression">属性表达式</param>
+            <param name="getAll">是否获取全部级别名称，比如a.b.c</param>
+            <returns>属性Id</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetRegexErrorMessage(System.Reflection.MemberInfo)">
+            <summary>
+            获取正则表达式错误
+            </summary>
+            <param name="pi">属性信息</param>
+            <returns>错误文本</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyDisplayName(System.Reflection.MemberInfo,Microsoft.Extensions.Localization.IStringLocalizer)">
+            <summary>
+            获取属性显示名称
+            </summary>
+            <param name="pi">属性信息</param>
+            <param name="local"></param>
+            <returns>属性名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyDisplayName(System.Linq.Expressions.Expression,Microsoft.Extensions.Localization.IStringLocalizer)">
+            <summary>
+            获取属性显示名称
+            </summary>
+            <param name="expression">属性表达式</param>
+            <param name="local"></param>
+            <returns>属性显示名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetEnumDisplayName(System.Enum)">
+            <summary>
+            获取枚举显示名称
+            </summary>
+            <param name="value">枚举值</param>
+            <returns>枚举显示名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyInfo(System.Linq.Expressions.Expression)">
+            <summary>
+            获取属性信息
+            </summary>
+            <param name="expression">属性表达式</param>
+            <returns>属性信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetPropertyValue(System.Object,System.Linq.Expressions.LambdaExpression)">
+            <summary>
+            获取属性值
+            </summary>
+            <param name="exp">属性表达式</param>
+            <param name="obj">属性所在实例</param>
+            <returns>属性值</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.IsPropertyRequired(System.Reflection.MemberInfo)">
+            <summary>
+            判断属性是否必填
+            </summary>
+            <param name="pi">属性信息</param>
+            <returns>是否必填</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.SetPropertyValue(System.Object,System.String,System.Object,System.String,System.Boolean)">
+            <summary>
+            设置属性值
+            </summary>
+            <param name="source">属性所在实例</param>
+            <param name="property">属性名</param>
+            <param name="value">要赋的值</param>
+            <param name="prefix">属性前缀</param>
+            <param name="stringBasedValue">是否为字符串格式的值</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetMemberValue(System.Reflection.MemberInfo,System.Object,System.Object[])">
+            <summary>
+            根据MemberInfo获取值
+            </summary>
+            <param name="mi">MemberInfo</param>
+            <param name="obj">所在实例</param>
+            <param name="index">如果是数组，指定数组下标。默认为null</param>
+            <returns>MemberInfo的值</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.SetMemberValue(System.Reflection.MemberInfo,System.Object,System.Object,System.Object[])">
+            <summary>
+            设定MemberInfo的值
+            </summary>
+            <param name="mi">MemberInfo</param>
+            <param name="obj">所在实例</param>
+            <param name="val">要赋的值</param>
+            <param name="index">如果是数组，指定数组下标。默认为null</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetMemberType(System.Reflection.MemberInfo)">
+            <summary>
+            获取某个MemberInfo的类型
+            </summary>
+            <param name="mi">MemberInfo</param>
+            <returns>类型</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.GetEnumDisplayName(System.Type,System.String)">
+            <summary>
+            获取枚举显示名称
+            </summary>
+            <param name="enumType">枚举类型</param>
+            <param name="value">枚举值</param>
+            <returns>枚举显示名称</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.PropertyHelper.ConvertValue(System.Object,System.Type)">
+            <summary>
+            转化值
+            </summary>
+            <param name="value">要转换的值</param>
+            <param name="propertyType">转换后的类型</param>
+            <returns>转换后的值</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IBasePagedListVM`2">
+            <summary>
+            ListVM接口
+            </summary>
+            <typeparam name="T">ListVM中的Model类</typeparam>
+            <typeparam name="S">ListVM使用的Searcher类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetChildrenDepth">
+            <summary>
+            多级表头深度  默认 1级
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetHeaders">
+            <summary>
+            GetHeaders
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetGridActions">
+            <summary>
+            页面动作
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GenerateExcel">
+            <summary>
+            查询并生成Excel
+            </summary>
+            <returns>Excel文件</returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.Ids">
+             <summary>
+            记录批量操作时列表中选择的Id
+             </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetEntityList">
+            <summary>
+            获取Model集合
+            </summary>
+            <returns>Model集合</returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.Searcher">
+            <summary>
+            获取Searcher
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetIsSelected(System.Object)">
+            <summary>
+            GetIsSelected
+            </summary>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.IsSearched">
+            <summary>
+            是否已经搜索过
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.PassSearch">
+            <summary>
+            PassSearch
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.SearcherMode">
+            <summary>
+            搜索模式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.NeedPage">
+            <summary>
+            是否需要分页
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.ExportMaxCount">
+            <summary>
+            允许导出Excel的最大行数，超过行数会分成多个文件，最多不能超过100万
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.ExportExcelCount">
+            <summary>
+            根据允许导出的Excel最大行数，算出最终导出的Excel个数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.RemoveActionColumn(System.Object)">
+            <summary>
+            移除操作列
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.AddErrorColumn">
+            <summary>
+            填加错误信息列，用于批量操作的列表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.SearcherDivId">
+            <summary>
+            搜索条件Panel的Id
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.GetSearchQuery">
+            <summary>
+            GetSearchQuery
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.DoSearch">
+            <summary>
+            DoSearch
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.CopyContext(WalkingTec.Mvvm.Core.BaseVM)">
+            <summary>
+            CopyContext
+            </summary>
+            <param name="vm"></param>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.ReplaceWhere">
+            <summary>
+            ReplaceWhere
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.SetFullRowColor(System.Object)">
+            <summary>
+            SetFullRowColor
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBasePagedListVM`2.SetFullRowBgColor(System.Object)">
+            <summary>
+            SetFullRowBgColor
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBasePagedListVM`2.DetailGridPrix">
+            <summary>
+            用于为子表生成可编辑Grid时，内部控件名称前缀
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IBaseVM">
+            <summary>
+            IBaseVM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.UniqueId">
+            <summary>
+            UniqueId
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.WindowIds">
+            <summary>
+            WindowIds
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.ViewDivId">
+            <summary>
+            ViewDivId
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.DC">
+            <summary>
+            DC
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.VMFullName">
+            <summary>
+            VMFullName
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.CreatorAssembly">
+            <summary>
+            CreatorAssembly
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.CurrentCS">
+            <summary>
+            CurrentCS
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.FC">
+            <summary>
+            FC
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IBaseVM.ConfigInfo">
+            <summary>
+            Config
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.IBaseVM.OnAfterInit">
+            <summary>
+            InitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.IBaseVM.OnAfterReInit">
+            <summary>
+            ReInitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseVM.DoInit">
+            <summary>
+            调用 InitVM 并触发 OnAfterInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IBaseVM.DoReInit">
+            <summary>
+            调用 ReInitVM 并触发 OnAfterReInit 事件
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IDataContext">
+            <summary>
+            IDataContext
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IDataContext.IsFake">
+            <summary>
+            IsFake
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.AddEntity``1(``0)">
+            <summary>
+            AddEntity
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="entity"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.UpdateEntity``1(``0)">
+            <summary>
+            UpdateEntity
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.UpdateProperty``1(``0,System.Linq.Expressions.Expression{System.Func{``0,System.Object}})">
+            <summary>
+            UpdateProperty
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.UpdateProperty``1(``0,System.String)">
+            <summary>
+            UpdateProperty
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.DeleteEntity``1(``0)">
+            <summary>
+            DeleteEntity
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.CascadeDelete``1(``0)">
+            <summary>
+            CascadeDelete
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.Set``1">
+            <summary>
+            Set
+            </summary>
+            <typeparam name="T"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IDataContext.Model">
+            <summary>
+            Model
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IDataContext.Database">
+            <summary>
+            Database
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IDataContext.CSName">
+            <summary>
+            CSName
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.SaveChanges">
+            <summary>
+            SaveChanges
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.SaveChanges(System.Boolean)">
+            <summary>
+            SaveChanges
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.SaveChangesAsync(System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            SaveChangesAsync
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            SaveChangesAsync
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.DataInit(System.Object,System.Boolean)">
+            <summary>
+            初始化
+            </summary>
+            <param name="AllModel"></param>
+            <param name="IsSpa"></param>
+            <returns>返回true即数据新建完成，进入初始化操作，返回false即数据库已经存在</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.RunSP(System.String,System.Object[])">
+            <summary>
+            执行存储过程，返回datatable
+            </summary>
+            <param name="command">存储过程名称</param>
+            <param name="paras">参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IDataContext.RunSQL(System.String,System.Object[])">
+            <summary>
+            执行sql语句，返回datatable
+            </summary>
+            <param name="command">查询sql语句</param>
+            <param name="paras">参数</param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ISessionService">
+            <summary>
+            Session接口
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DataTableResult`1">
+            <summary>
+            DataTableResult
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.DataTableResult`1.Count">
+            <summary>
+            Data Count
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.JsonResultT`1">
+            <summary>
+            JsonResultT
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:WalkingTec.Mvvm.Core.JsonResultT`1.Code" -->
+        <member name="P:WalkingTec.Mvvm.Core.JsonResultT`1.Msg">
+            <summary>
+            Message
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.JsonResultT`1.Data">
+            <summary>
+            Data
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Json.BodyConverter">
+            <summary>
+            StringIgnoreLTGTConvert
+            忽略客户端提交的 &lt;及&gt;字符
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.LoginUserInfo">
+            <summary>
+            用户登录信息，需要保存在Session中，所以使用Serializable标记
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.LoginUserInfo.ITCode">
+            <summary>
+            登录用户
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.LoginUserInfo.Roles">
+            <summary>
+            当前的角色
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.LoginUserInfo.AllRoles">
+            <summary>
+            用户拥有的角色
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.LoginUserInfo.FunctionPrivileges">
+            <summary>
+            用户的页面权限列表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.LoginUserInfo.DataPrivileges">
+            <summary>
+            用户的数据权限列表
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ActionLog">
+            <summary>
+            ActionLog
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Models.ApproveLog">
+            <summary>
+            审核日志表
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.WorkflowId">
+            <summary>
+            流程id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.WorkflowName">
+            <summary>
+            流程名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.ActivityId">
+            <summary>
+            动作id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.ContentId">
+            <summary>
+            对象id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.ContentType">
+            <summary>
+            对象类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.Submitter">
+            <summary>
+            提交的人
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.ApproveLog.Remark">
+            <summary>
+            审核的备注信息
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode">
+            <summary>
+            用于记录回撤节点
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.WorkflowId">
+            <summary>
+            流程id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.WorkflowName">
+            <summary>
+            流程名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.ActivityId">
+            <summary>
+            动作id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.ContentId">
+            <summary>
+            对象id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.Submitter">
+            <summary>
+            提交的人
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.ContentType">
+            <summary>
+            对象类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Models.FrameworkWorkflowCurrentNode.Method">
+            <summary>
+            操作的方法，OnExecute 回到上一个；OnResume 回到这个的执行之前
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.BasePoco">
+            <summary>
+            Model层的基类，所有的model都应该继承这个类。这会使所有的model层对应的数据库表都有一个自增主键
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePoco.CreateTime">
+            <summary>
+            CreateTime
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePoco.CreateBy">
+            <summary>
+            CreateBy
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePoco.UpdateTime">
+            <summary>
+            UpdateTime
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.BasePoco.UpdateBy">
+            <summary>
+            UpdateBy
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DataPrivilege">
+            <summary>
+            DataPrivilege
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FileAttachment">
+            <summary>
+            FileAttachment
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FrameworkMenu">
+            <summary>
+            FrameworkMenu
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.FrameworkMenu.ClassName">
+            <summary>
+            ClassName
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.FrameworkMenu.MethodName">
+            <summary>
+            MethodName
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.FrameworkMenu.Url">
+            <summary>
+            Url
+            </summary>
+            <value></value>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FrameworkRole">
+            <summary>
+            FrameworkRole
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FrameworkTenant">
+            <summary>
+            FrameworkUser
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FrameworkUserBase">
+            <summary>
+            FrameworkUser
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.FunctionPrivilege">
+            <summary>
+            FunctionPrivilege
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ISearcher">
+            <summary>
+            ISearcher
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.Page">
+            <summary>
+            当前页
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.Limit">
+            <summary>
+            每页数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.Count">
+            <summary>
+            记录数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.PageCount">
+            <summary>
+            分页数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.FC">
+            <summary>
+            记录 Controller 中的表单数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.VMFullName">
+            <summary>
+            VMFullName
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ISearcher.SortInfo">
+            <summary>
+            排序信息
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.ISearcher.OnAfterInit">
+            <summary>
+            InitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="E:WalkingTec.Mvvm.Core.ISearcher.OnAfterReInit">
+            <summary>
+            ReInitVM 完成后触发的事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ISearcher.CopyContext(WalkingTec.Mvvm.Core.IBaseVM)">
+            <summary>
+            将源 VM 的 FC 等内容复制到本VM中
+            </summary>
+            <param name="vm"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ISearcher.DoInit">
+            <summary>
+            调用 InitVM 并触发 OnAfterInit 事件
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ISearcher.DoReInit">
+            <summary>
+            调用 ReInitVM 并触发 OnAfterReInit 事件
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.PersistPoco">
+            <summary>
+            所有持久化model的基类，所有的不应被物理删除的model都应该继承这个类
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.PersistPoco.IsValid">
+            <summary>
+            IsValid
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.TopBasePoco">
+            <summary>
+            TopBasePoco
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.TopBasePoco.ID">
+            <summary>
+            Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.TopBasePoco.Checked">
+            <summary>
+            是否选中
+            标识当前行数据是否被选中
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.TopBasePoco.BatchError">
+            <summary>
+            BatchError
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.TopBasePoco.ExcelIndex">
+            <summary>
+            ExcelIndex
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IModelStateService">
+            <summary>
+            模型状态接口
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.IModelStateService.Item(System.String)">
+            <summary>
+            索引
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IModelStateService.AddModelError(System.String,System.String)">
+            <summary>
+            添加模型错误
+            </summary>
+            <param name="key">字段名称</param>
+            <param name="errorMessage">错误信息</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.MsdError">
+            <summary>
+            记录错误的简单类
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.BasicMSD.AddModelError(System.String,System.String)">
+            <summary>
+            添加错误信息
+            </summary>
+            <param name="key">错误的字段名</param>
+            <param name="errorMessage">错误信息</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Auth.ClaimComparer">
+            <summary>
+            Compares two instances of Claim
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.Auth.ClaimComparer.Options">
+            <summary>
+            Claim comparison options
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Auth.ClaimComparer.Options.IgnoreIssuer">
+            <summary>
+            Specifies if the issuer value is being taken into account
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Auth.ClaimComparer.Options.IgnoreValueCase">
+            <summary>
+            Specifies if claim and issuer value comparison should be case-sensitive
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Auth.ClaimComparer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:WalkingTec.Mvvm.Core.Auth.ClaimComparer"/> class with default options.
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Auth.ClaimComparer.#ctor(WalkingTec.Mvvm.Core.Auth.ClaimComparer.Options)">
+            <summary>
+            Initializes a new instance of the <see cref="T:WalkingTec.Mvvm.Core.Auth.ClaimComparer"/> class with given comparison options.
+            </summary>
+            <param name="options">Comparison options.</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Auth.ClaimComparer.Equals(System.Security.Claims.Claim,System.Security.Claims.Claim)">
+            <inheritdoc/>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Auth.ClaimComparer.GetHashCode(System.Security.Claims.Claim)">
+            <inheritdoc/>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IDataPrivilege">
+            <summary>
+            数据权限信息接口
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DataPrivilegeInfo`1">
+            <summary>
+            数据权限信息
+            </summary>
+            <typeparam name="T">关联表类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.DataPrivilegeInfo`1.GetItemList(WalkingTec.Mvvm.Core.WTMContext,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取数据权限的下拉菜单
+            </summary>
+            <param name="wtmcontext">wtm context</param>
+            <param name="filter">filter</param>
+            <param name="ids">ids</param>
+            <returns>数据权限关联表的下拉菜单</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DuplicatedGroup`1">
+            <summary>
+            重复数据组
+            </summary>
+            <typeparam name="T">重复数据类</typeparam>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DuplicatedInfo`1">
+            <summary>
+            重复数据信息
+            </summary>
+            <typeparam name="T">数据类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.DuplicatedInfo`1.AddGroup(WalkingTec.Mvvm.Core.DuplicatedField{`0}[])">
+            <summary>
+            添加一组重复信息，一组中的多个字段必须同时重复才认为是重复数据
+            </summary>
+            <param name="FieldExps">一个或多个重复数据字段</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.DuplicatedField`1">
+            <summary>
+            简单重复数据字段信息
+            </summary>
+            <typeparam name="T">重复数据类</typeparam>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.DuplicatedField`1.GetExpression(`0,System.Linq.Expressions.ParameterExpression)">
+            <summary>
+            根据设定的字段，生成查询重复数据的Lambda，最终返回类似 x=>x.property == val的lambda
+            </summary>
+            <param name="Entity">要验证字段的实体类</param>
+            <param name="para">ParameterExpression</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.DuplicatedField`1.#ctor(System.Linq.Expressions.Expression{System.Func{`0,System.Object}})">
+            <summary>
+            创建一个包含可顺序关联出字段的简单重复字段信息
+            </summary>
+            <param name="FieldExp">字段</param>
+            <returns>字段信息</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IComplexDuplicatedField">
+            <summary>
+            复杂重复字段信息接口
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2">
+            <summary>
+            复杂重复数据字段信息
+            </summary>
+            <typeparam name="T">重复数据类</typeparam>
+            <typeparam name="V">重复数据关联的List中的类</typeparam>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2._middleExp">
+            <summary>
+            中间字段
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2._subFieldExps">
+            <summary>
+            最终字段
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2.#ctor(System.Linq.Expressions.Expression{System.Func{`0,System.Collections.Generic.List{`1}}},System.Linq.Expressions.Expression{System.Func{`1,System.Object}}[])">
+            <summary>
+            创建一个复杂字段
+            </summary>
+            <param name="MiddleExp">中间字段类</param>
+            <param name="FieldExps">最终字段类</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2.GetExpression(`0,System.Linq.Expressions.ParameterExpression)">
+            <summary>
+            生成验证复杂字段是否重复的Lambda
+            </summary>
+            <param name="Entity">源数据</param>
+            <param name="para">源数据类型</param>
+            <returns>Where语句</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ComplexDuplicatedField`2.GetProperties">
+            <summary>
+            获取字段属性
+            </summary>
+            <returns>字段属性列表</returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.ColumnName">
+            <summary>
+            列名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.BackgroudColor">
+            <summary>
+            背景色
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.ResourceType">
+            <summary>
+            多语言
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.DataType">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.MinValueOrLength">
+            <summary>
+            最小长度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.MaxValuseOrLength">
+            <summary>
+            最大长度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.IsNullAble">
+            <summary>
+            是否可以为空
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.ListItems">
+            <summary>
+            类表中数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.DynamicColumns">
+            <summary>
+            动态列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ExcelPropety.CharCount">
+            <summary>
+            字符数量
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ExcelPropety.SetColumnFormat(WalkingTec.Mvvm.Core.ColumnDataType,System.Int32,NPOI.SS.UserModel.ISheet,NPOI.SS.UserModel.ISheet,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.IDataFormat)">
+            <summary>
+            设置Excel单元格样式（标题），数据格式
+            </summary>
+            <param name="dateType">数据类型</param>
+            <param name="porpetyIndex">单元格索引</param>
+            <param name="sheet">Sheet页</param>
+            <param name="dataSheet">数据Sheet页</param>
+            <param name="dataStyle">样式</param>
+            <param name="dataFormat">格式</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ExcelPropety.ValueValidity(System.String,System.Collections.Generic.List{WalkingTec.Mvvm.Core.ErrorMessage},System.Int32)">
+            <summary>
+            验证Value 并生成错误信息(edit by dufei 2014-06-12,修改了当列设置为不验证时候，下拉列表获取不到值的问题)
+            </summary>
+            <param name="value"></param>
+            <param name="errorMessage"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ExcelPropety.FormatData">
+            <summary>
+            处理为多列数据
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Core.ExcelPropety.FormatSingleData">
+            <summary>
+            处理为单列数据
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.CopySingleData">
+            <summary>
+            定义处理excel为单个字段的委托
+            </summary>
+            <param name="excelValue">excel中的值</param>
+            <param name="excelTemplate">excel中的值</param>
+            <param name="entityValue">实体的值</param>
+            <param name="errorMsg">错误消息，没有错误为空</param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.CopyData">
+            <summary>
+            定义处理excel为多个字段的委托
+            </summary>
+            <param name="excelValue">excel中的值</param>
+            <param name="excelTemplate">excel中的值</param>
+            <returns>返回的处理结果</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ProcessResult">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.EntityValue">
+            <summary>
+            单字段类
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EntityValue.FieldName">
+            <summary>
+            字段名称
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EntityValue.FieldValue">
+            <summary>
+            字段值
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.EntityValue.ErrorMsg">
+            <summary>
+            错误消息
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SetValuesParser">
+            <summary>
+            分析x==y这种类型的表达式，并储存在Dictionary中
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.SetValuesParser.Parse(System.Linq.Expressions.Expression)" -->
+        <member name="M:WalkingTec.Mvvm.Core.SetValuesParser.VisitBinary(System.Linq.Expressions.BinaryExpression)">
+            <summary>
+            处理所有二进制类型的表达式
+            </summary>
+            <param name="node">当前表达式节点</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.OrderReplaceModifier">
+            <summary>
+            替换表达式中的OrderBy语句
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.OrderReplaceModifier.#ctor(WalkingTec.Mvvm.Core.SortInfo)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="sortinfo">sortinfo</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.OrderReplaceModifier.Modify(System.Linq.Expressions.Expression)">
+            <summary>
+            修改where
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.OrderReplaceModifier.GetParentExpNotOrder(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            向表达式树上层寻找不是where的节点
+            </summary>
+            <param name="exp">表达式</param>
+            <returns>返回表达式上层第一个不是where的节点</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.OrderReplaceModifier.VisitMethodCall(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            检查方法调用类型的表达式
+            </summary>
+            <param name="node">表达式节点</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.WhereReplaceModifier`1">
+            <summary>
+            替换表达式中的Where语句
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WhereReplaceModifier`1.#ctor(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}})">
+            <summary>
+            构造函数
+            </summary>
+            <param name="where">需要替换的新where语句</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WhereReplaceModifier`1.GetDCModel(System.Linq.Expressions.Expression)">
+            <summary>
+            获取表达式的源数据类
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>表达式的源数据类型</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WhereReplaceModifier`1.Modify(System.Linq.Expressions.Expression)">
+            <summary>
+            修改where
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WhereReplaceModifier`1.GetParentExpNotWhere(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            向表达式树上层寻找不是where的节点
+            </summary>
+            <param name="exp">表达式</param>
+            <returns>返回表达式上层第一个不是where的节点</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WhereReplaceModifier`1.VisitMethodCall(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            检查方法调用类型的表达式
+            </summary>
+            <param name="node">表达式节点</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.IsValidModifier">
+            <summary>
+            用于PersistPoco的搜索，检查查询语句中是否有IsValid的搜索条件，如果没有，默认加上IsValid=true
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IsValidModifier.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IsValidModifier.GetDCModel(System.Linq.Expressions.Expression)">
+            <summary>
+            获取表达式的源数据类
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>表达式的源数据类型</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IsValidModifier.Modify(System.Linq.Expressions.Expression)">
+            <summary>
+            修改where
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IsValidModifier.GetParentExpNotWhere(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            向表达式树上层寻找不是where的节点
+            </summary>
+            <param name="exp">表达式</param>
+            <returns>返回表达式上层第一个不是where的节点</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.IsValidModifier.VisitBinary(System.Linq.Expressions.BinaryExpression)">
+            <summary>
+            查找where中是否出现过对于IsValid的判断
+            </summary>
+            <param name="node"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ChangePara">
+            <summary>
+            修改表达式参数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ChangePara.Change(System.Linq.Expressions.Expression,System.Linq.Expressions.ParameterExpression)">
+            <summary>
+            修改参数
+            </summary>
+            <param name="expression">要修改的表达式</param>
+            <param name="pe">新的参数</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ChangePara.VisitParameter(System.Linq.Expressions.ParameterExpression)">
+            <summary>
+            检查所有参数类型的表达式
+            </summary>
+            <param name="node">表达式节点</param>
+            <returns>新的参数类型</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ChangePara.VisitMember(System.Linq.Expressions.MemberExpression)">
+            <summary>
+            检查所有成员访问类型的表达式
+            </summary>
+            <param name="node">表达式节点</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SelectInfo">
+            <summary>
+            获取Select语句中选择的列的信息
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.SelectInfo.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.SelectInfo.GetColumns(System.Linq.Expressions.Expression)">
+            <summary>
+            获取Select语句中选择的列的名字
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>列的名字</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.SelectInfo.VisitMethodCall(System.Linq.Expressions.MethodCallExpression)">
+            <summary>
+            检查方法调用类型的表达式
+            </summary>
+            <param name="node">表达式节点</param>
+            <returns>修改后的表达式</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ClearSelectMany.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ClearSelectMany.Clear(System.Linq.Expressions.Expression)">
+            <summary>
+            获取Select语句中选择的列的名字
+            </summary>
+            <param name="expression">表达式</param>
+            <returns>列的名字</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SimpleTreeTextAndValue">
+            <summary>
+            简单属性结构类
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SimpleTextAndValue">
+            <summary>
+            简单键值对类，用来存著生成下拉菜单的数据
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SortInfo">
+            <summary>
+            数据库排序类
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.SimpleLog.CreateBy">
+            <summary>
+            CreateBy
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.SimpleLog.UpdateTime">
+            <summary>
+            UpdateTime
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.SimpleLog.UpdateBy">
+            <summary>
+            UpdateBy
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Name">
+            <summary>
+            Name
+            默认用不上name，但是 v1.2.1 有问题：“默认展开了所有节点，并将所有子节点标蓝”
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Title">
+            <summary>
+            Title
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Icon">
+            <summary>
+            图标
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Expand">
+            <summary>
+            是否展开节点
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Url">
+            <summary>
+            Url
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.LayUIMenu.Order">
+            <summary>
+            order
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.SimpleUserInfo.ITCode">
+            <summary>
+            登录用户
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.Support.Json.SimpleUserInfo.FunctionPrivileges">
+            <summary>
+            用户的页面权限列表
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Support.Quartz.QuartzRepeatAttribute.#ctor(System.Int32,System.Int32,System.Boolean,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="interval">间隔时间，单位秒</param>
+            <param name="repeat">重复的次数</param>
+            <param name="isForever">是否一直重复</param>
+            <param name="delaySeconds">延迟多少秒开始第一次运行</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Support.Quartz.QuartzStartAtAttribute.#ctor(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="cron">表示复杂格式的日期，详见https://www.quartz-scheduler.net/documentation/quartz-3.x/tutorial/crontrigger.html#introduction</param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.ITokenService.IssueTokenAsync(WalkingTec.Mvvm.Core.LoginUserInfo)">
+            <summary>
+            Issue token
+            </summary>
+            <param name="loginUserInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ListItem.Text">
+            <summary>
+            The value to display
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ListItem.Value">
+            <summary>
+            The value to be submitted
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.MenuItem.Icon">
+            <summary>
+            Icon
+            </summary>
+            <value></value>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.ComboSelectListItem">
+            <summary>
+            下拉菜单项
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComboSelectListItem.Selected">
+            <summary>
+            Whether it is selected
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComboSelectListItem.Disabled">
+            <summary>
+            Whether it is disabled
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComboSelectListItem.ParentId">
+            <summary>
+            ParentId
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.ComboSelectListItem.Icon">
+            <summary>
+            Icon
+            </summary>
+            <value></value>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.TreeSelectListItem">
+            <summary>
+            树形下拉菜单项
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SupportedBusinessTypeMapping">
+            <summary>
+            DFS 业务类型与Group映射关系
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.SupportedGroupMapping">
+            <summary>
+            DFS Group与内外网地址映射关系
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.SupportedGroupMapping.Group">
+            <summary>
+            群组名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.SupportedGroupMapping.InsideUrlHeader">
+            <summary>
+            内网地址头
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.SupportedGroupMapping.OutsideUrlHeader">
+            <summary>
+            外网地址头
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Core.TypeComparer">
+            <summary>
+            Type 类型比较器
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetBoolCombo(WalkingTec.Mvvm.Core.BoolComboTypes,System.Nullable{System.Boolean},System.String,System.String,System.String)">
+            <summary>
+            获取Bool类型的下拉框
+            </summary>
+            <param name="boolType"></param>
+            <param name="defaultValue"></param>
+            <param name="trueText"></param>
+            <param name="falseText"></param>
+            <param name="selectText"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.ZipAndBase64Encode(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.UnZipAndBase64Decode(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.EncodeScriptJson(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.DeleteFile(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="path"></param>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.FormatText(System.String,System.Boolean)">
+            <summary>
+            格式化文本
+            </summary>
+            <param name="text">要格式化的字符串</param>
+            <param name="isCode">是否是纯代码</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.FormatCode(System.String)">
+            <summary>
+            格式化代码 
+            </summary>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.ReadTxt(System.String)">
+            <summary>
+            读取文件
+            </summary>
+            <param name="path">文件路径绝对</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetAllFileName(System.String)">
+            <summary>
+            得到目录下所有文件
+            </summary>
+            <param name="dirpath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetAllFilePathRecursion(System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            递归获取目录下所有文件
+            </summary>
+            <param name="dirPath"></param>
+            <param name="allFiles"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.ConvertToColumnXType(System.Type)">
+            <summary>
+            ConvertToColumnXType
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.EncryptString(System.String,System.String)">
+            <summary>
+            通过密钥将内容加密
+            </summary>
+            <param name="stringToEncrypt">要加密的字符串</param>
+            <param name="encryptKey">加密密钥</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.DecryptString(System.String,System.String)">
+            <summary>
+            通过密钥讲内容解密
+            </summary>
+            <param name="stringToDecrypt">要解密的字符串</param>
+            <param name="encryptKey">密钥</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetMD5String(System.String)">
+            <summary>
+            字符串MD5加密
+            </summary>
+            <param name="str"></param>
+            <returns>返回大写32位MD5值</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetMD5Stream(System.IO.Stream)">
+            <summary>
+            流MD5加密
+            </summary>
+            <param name="stream"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.GetMD5File(System.String)">
+            <summary>
+            文件MD5加密
+            </summary>
+            <param name="path"></param>
+            <returns>返回大写32位MD5值</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.Utils.ResetModule(System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.SimpleModule},System.Boolean)">
+            <summary>
+            重新处理 返回所有ispage模块
+            </summary>
+            <param name="modules"></param>
+            <param name="submit">是否需要action</param>
+            <returns></returns>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Core.WorkFlow.WtmApproveInput.GoToActivityId">
+            <summary>
+            回撤到的活动
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.ReloadUser(System.String)">
+            <summary>
+            从数据库读取用户
+            </summary>
+            <param name="itcode">用户名</param>
+            <returns>用户信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.IsAccessable(System.String)">
+            <summary>
+            判断某URL是否有权限访问
+            </summary>
+            <param name="url">url地址</param>
+            <returns>true代表可以访问，false代表不能访问</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.IsAccessable(WalkingTec.Mvvm.Core.Support.Json.SimpleMenu,System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.SimpleMenu})">
+            <summary>
+            判断某菜单是否有权限访问
+            </summary>
+            <param name="menu">菜单项</param>
+            <param name="menus">所有系统菜单</param>
+            <returns>true代表可以访问，false代表不能访问</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CreateVM(System.Type,System.Object,System.Object[],System.Collections.Generic.Dictionary{System.String,System.Object},System.Boolean)">
+            <summary>
+            Create a ViewModel, and pass Session,cache,dc...etc to the viewmodel
+            </summary>
+            <param name="VMType">The type of the viewmodel</param>
+            <param name="Id">If the viewmodel is a BaseCRUDVM, the data having this id will be fetched</param>
+            <param name="Ids">If the viewmodel is a BatchVM, the BatchVM's Ids property will be assigned</param>
+            <param name="values">properties of the viewmodel that you want to assign values</param>
+            <param name="passInit">if true, the viewmodel will not call InitVM internally</param>
+            <returns>ViewModel</returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Object,System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)">
+            <summary>
+            Create a ViewModel, and pass Session,cache,dc...etc to the viewmodel
+            </summary>
+            <typeparam name="T">The type of the viewmodelThe type of the viewmodel</typeparam>
+            <param name="Id">If the viewmodel is a BaseCRUDVM, the data having this id will be fetched</param>
+            <param name="values">properties of the viewmodel that you want to assign values</param>
+            <param name="passInit">if true, the viewmodel will not call InitVM internally</param>
+            <returns>ViewModel</returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Object[],System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Guid[],System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Int32[],System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.Int64[],System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <!-- Badly formed XML comment ignored for member "M:WalkingTec.Mvvm.Core.WTMContext.CreateVM``1(System.String[],System.Linq.Expressions.Expression{System.Func{``0,System.Object}},System.Boolean)" -->
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CreateVM(System.String,System.Object,System.Object[],System.Boolean)">
+            <summary>
+            Create a ViewModel, and pass Session,cache,dc...etc to the viewmodel
+            </summary>
+            <param name="VmFullName">the fullname of the viewmodel's type</param>
+            <param name="Id">If the viewmodel is a BaseCRUDVM, the data having this id will be fetched</param>
+            <param name="Ids">If the viewmodel is a BatchVM, the BatchVM's Ids property will be assigned</param>
+            <param name="passInit">if true, the viewmodel will not call InitVM internally</param>
+            <returns>ViewModel</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI``1(System.String,System.String,System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            使用Get方法调用api
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">http headers</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI``1(System.String,System.String,WalkingTec.Mvvm.Core.HttpMethodEnum,System.Collections.Generic.IDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="method">调用方式</param>
+            <param name="postdata">提交字段</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">http headers</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI``1(System.String,System.String,WalkingTec.Mvvm.Core.HttpMethodEnum,System.Object,System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="method">调用方式</param>
+            <param name="postdata">提交的object，会被转成json提交</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">http headers</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI(System.String,System.String,System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            使用Get方法调用api
+            </summary>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">http headers</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI(System.String,System.String,WalkingTec.Mvvm.Core.HttpMethodEnum,System.Collections.Generic.IDictionary{System.String,System.String},System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            
+            </summary>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="method">调用方式</param>
+            <param name="postdata">提交字段</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">自定义header</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Core.WTMContext.CallAPI(System.String,System.String,WalkingTec.Mvvm.Core.HttpMethodEnum,System.Object,System.Nullable{System.Int32},System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            
+            </summary>
+            <param name="domainName">Appsettings中配置的Domain key</param>
+            <param name="url">调用地址</param>
+            <param name="method">调用方式</param>
+            <param name="postdata">提交的object，会被转成json提交</param>
+            <param name="timeout">超时时间，单位秒</param>
+            <param name="proxy">代理地址</param>
+            <param name="headers">http headers</param>
+            <returns></returns>
+        </member>
+        <member name="T:System.Text.Json.Serialization.StringIgnoreLTGTConverter">
+            <summary>
+            StringIgnoreLTGTConvert
+            忽略客户端提交的 &lt;及&gt;字符
+            </summary>
+        </member>
+    </members>
+</doc>

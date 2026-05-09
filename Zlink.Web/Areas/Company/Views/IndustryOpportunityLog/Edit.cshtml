@@ -1,0 +1,32 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="推进信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:combobox field="Entity.IndustryOpportunityId" items="AllIndustryOpportunitys" />
+                <wt:combobox field="Entity.UserId" items="AllUser" />
+                <wt:textbox field="Entity.RecordTheme" />
+                <wt:datetime field="Entity.RecordTime" />
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="如已推进，可填写实际推进情况">
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:radio field="Entity.isFlag" />
+                <wt:textarea field="Entity.Effect" />
+                <wt:textarea field="Entity.FeedBack" />
+                <wt:textarea field="Entity.Remark" />
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:multiupload field="Entity.LogFiles" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

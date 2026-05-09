@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\WalkingTec.Mvvm.Mvc.props" />
+</Project>

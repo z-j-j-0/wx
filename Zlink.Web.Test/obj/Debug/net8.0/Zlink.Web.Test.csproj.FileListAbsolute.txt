@@ -1,0 +1,8 @@
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.csproj.AssemblyReference.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\rpswa.dswa.cache.json
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.GeneratedMSBuildEditorConfig.editorconfig
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.AssemblyInfoInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.AssemblyInfo.cs
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.csproj.CoreCompileInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.MvcApplicationPartsAssemblyInfo.cs
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Web.Test\obj\Debug\net8.0\Zlink.Web.Test.MvcApplicationPartsAssemblyInfo.cache

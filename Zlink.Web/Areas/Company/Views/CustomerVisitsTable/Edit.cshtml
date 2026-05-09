@@ -1,0 +1,27 @@
+﻿@model Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:fieldset title="客户基础信息">
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.Name" />
+            <wt:textbox field="Entity.Phone" />
+            <wt:textbox field="Entity.Position" />
+            <wt:combobox field="Entity.CustomersType" />
+            @* <wt:textbox field="Entity.Email" />
+            <wt:textbox field="Entity.Company" />
+            <wt:textbox field="Entity.Address" />
+            <wt:textbox field="Entity.CompanyPhone" />
+            <wt:textbox field="Entity.Remark" /> *@
+        </wt:row>
+    </wt:fieldset>
+    <div style="border:1px solid #eee;;font-size:18px;margin: 10px;padding: 10px;">
+        拜访记录
+        <wt:grid vm="@Model.VisitsTableList" url="/Company/VisitsTable/Search" need-show-filter="false" need-show-print="false" height="400" />
+    </div>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        @* <wt:submitbutton /> *@
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

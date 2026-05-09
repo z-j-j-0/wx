@@ -1,0 +1,14 @@
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\bin\Debug\net8.0\NOTICE.TXT
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\bin\Debug\net8.0\WalkingTec.Mvvm.Core.xml
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\bin\Debug\net8.0\WalkingTec.Mvvm.Core.deps.json
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\bin\Debug\net8.0\WalkingTec.Mvvm.Core.dll
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\bin\Debug\net8.0\WalkingTec.Mvvm.Core.pdb
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.csproj.AssemblyReference.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.AssemblyInfoInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.AssemblyInfo.cs
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.csproj.CoreCompileInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.dll
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\refint\WalkingTec.Mvvm.Core.dll
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\WalkingTec.Mvvm.Core.pdb
+E:\NetWork\ZJJWork\xcpms_wx\backend\WTM\WalkingTec.Mvvm.Core\obj\Debug\net8.0\ref\WalkingTec.Mvvm.Core.dll

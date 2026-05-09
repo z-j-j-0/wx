@@ -1,0 +1,14 @@
+/release/*
+/release
+/backend/Zlink.Web/wwwroot/linux.zip
+/backend/Zlink.Web/wwwroot/app.asar.zip
+/backend/Zlink.Web/wwwroot/wxqrcode/*
+/backend/Zlink.Web/wxqrcode/*
+/backend/Zlink.Web/App_Data/*
+/backend/Zlink.Web/batch_wxqrcode/*
+/backend/Zlink.Web/mac.txt
+/backend/.vs
+/backend/Quartz/Quartzmin/bin/
+/backend/Quartz/Quartzmin/bin/*
+/backend/**/bin/
+/backend/**/obj/

@@ -1,0 +1,33 @@
+﻿@model Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="拜访信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.CustomerTable.Name" />
+                <wt:display field="Entity.User.Name" />
+                <wt:display field="Entity.VisitDate" />
+                <wt:display field="Entity.Address" />
+                <wt:display field="Entity.Visit_Theme" />
+
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="如已拜访，可填写实际拜访情况">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.Actual_User.Name" label-text="实际拜访人" />
+                <wt:display field="Entity.Actual_VisitDate" />
+                <wt:display field="Entity.Next_Visit" />
+                <wt:display field="Entity.isFlag" />
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:display field="Entity.FeedBack" />
+                <wt:display field="Entity.Remark" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

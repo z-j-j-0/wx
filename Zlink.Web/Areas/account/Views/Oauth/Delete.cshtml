@@ -1,0 +1,18 @@
+﻿@model Zlink.ViewModel.account.OauthVMs.OauthVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+	<wt:quote>@Localizer["Sys.DeleteConfirm"]</wt:quote>
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:display field="Entity.Source" />
+<wt:display field="Entity.OpenId" />
+<wt:display field="Entity.TargetUser.Name" />
+<wt:display field="Entity.Params" />
+<wt:display field="Entity.TenantCode" />
+</wt:row>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton theme=" ButtonThemeEnum.Warm" text="@Localizer["Sys.Delete"]"/>
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,120 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="基础信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:textbox field="Entity.Name" />
+                <wt:combobox field="Entity.IndustryType" />
+                <wt:combobox field="Entity.Type" change-func="toStyleHiddeShow(data)" />
+                <wt:textbox field="Entity.Members" />
+                <wt:combobox field="Entity.UserId" items="AllUser" />
+                <wt:combobox field="Entity.Actual_UserId" items="AllUser" />
+                <div id="@Model.UniqueId-LastUpdatedStyle">
+                    <wt:datetime field="Entity.LastUpdated" />
+                </div>
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="单位信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:textbox field="Entity.Source" change-func="toSearch@(Model.UniqueId)" list="@Model.UniqueId-myOptions" />
+                <datalist id="@Model.UniqueId-myOptions">
+                    @foreach (var item in @Model.AllSource)
+                    {
+                        <option value="@item.Text">@item.Text</option>
+                    }
+                </datalist>
+                <wt:combobox field="Entity.CompanyInfoId" items="AllCompanyInfos" />
+                <wt:textbox field="Entity.CompanyName" />
+                <wt:textbox field="Entity.Phone" />
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="相关信息">
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:textarea field="Entity.Remark"></wt:textarea>
+                <wt:multiupload field="Entity.Files" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <div style="border:1px solid #eee;;font-size:18px;margin: 10px;padding: 10px;">
+        推进记录
+        <wt:grid vm="@Model.LogVm" url="/Company/IndustryOpportunityLog/Search" need-show-filter="false" need-show-print="false" height="300" />
+    </div>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>
+<script>
+    let formId = 'wtForm_@Model.UniqueId';
+    if ("@Model.Entity.Type" != "End") {
+        $('#' + formId).find("[id='@Model.UniqueId-LastUpdatedStyle']").hide();
+    }
+    function toSearch@(Model.UniqueId)(val){
+        //console.log("点击刷新当前元素", val);
+        let formId = 'wtForm_@Model.UniqueId'
+        let CustomerTableId = val;
+        let userId = "@Model.LoginUserInfo.UserId";
+        var url = '/api/common/GetCompanyInfoName?Type=' + CustomerTableId + '&id=' + CustomerTableId;
+        $.getJSON(url, rsp => {
+            console.log("rsp", rsp)
+            if (rsp.Code == 0) {
+                // $('#' + formId).find("[name='Entity.CompanyInfoId']").val(rsp.Data.CompanyInfoId);
+                $('#' + formId).find("[name='Entity.CompanyName']").val(rsp.Data.Name);
+                $('#' + formId).find("[name='Entity.Phone']").val(rsp.Data.Phone);
+
+                //#region
+                // 赋值下拉框值的方法
+                // 获取所有 name 属性为 "Entity.CompanyInfoId" 的 select 元素
+                var comboboxElements = document.querySelectorAll('[name="Entity.CompanyInfoId"]');
+                if (comboboxElements.length > 0) {
+                    // 找到第一个匹配的元素
+                    var comboboxElement = comboboxElements[0];
+                    // 获取下拉框的 xmSelect 对象,获取到所有的下拉框
+                    var xmSelectInstanceList = xmSelect.get(comboboxElement);
+                    var xmSelectInstance = null;
+                    // console.log("name===", xmSelectInstanceList[2]);
+                    // console.log("name===", xmSelectInstanceList[2].options.name)
+                    for (var i = 0; i < xmSelectInstanceList.length; i++) {
+                        if (xmSelectInstanceList[i].options.name == "Entity.CompanyInfoId") {
+                            xmSelectInstance = xmSelectInstanceList[i];
+                        }
+                    }
+                    // 使用 xmSelect 对象的 setValue 方法设置值
+                    // console.log("xmSelectInstance--->", xmSelectInstance);
+                    if (xmSelectInstance) {
+                        // 假设你想要设置的数组
+                        var selectedValues = [rsp.Data.CompanyInfoId];
+                        xmSelectInstance.setValue(selectedValues);
+                        // 手动更新下拉框
+                        xmSelectInstance.update();
+                        // 触发 change 事件
+                        comboboxElement.dispatchEvent(new Event('change'));
+
+                    } else {
+                        console.error("未找到 xmSelect 对象！");
+                    }
+                } else {
+                    // 未找到元素，可以在这里添加错误处理
+                    console.error("下拉框未找到！");
+                }
+                //#endregion
+
+            } else {
+                layer.msg("获取数据失败");
+            }
+        })
+    }
+    function toStyleHiddeShow(data) {
+        // console.log("点击刷新当前元素", data);
+        if (data.arr[0].value == "End") {
+            $('#' + formId).find("[id='@Model.UniqueId-LastUpdatedStyle']").show();
+        } else {
+            $('#' + formId).find("[id='@Model.UniqueId-LastUpdatedStyle']").hide();
+        }
+    }
+</script>

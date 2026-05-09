@@ -1,0 +1,10 @@
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\bin\Debug\netstandard2.0\Zlink.Tencent.deps.json
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\bin\Debug\netstandard2.0\Zlink.Tencent.dll
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\bin\Debug\netstandard2.0\Zlink.Tencent.pdb
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.csproj.AssemblyReference.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.GeneratedMSBuildEditorConfig.editorconfig
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.AssemblyInfoInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.AssemblyInfo.cs
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.csproj.CoreCompileInputs.cache
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.dll
+E:\NetWork\ZJJWork\xcpms_wx\backend\Zlink.Tencent\obj\Debug\netstandard2.0\Zlink.Tencent.pdb

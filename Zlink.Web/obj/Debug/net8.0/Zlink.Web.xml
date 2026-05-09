@@ -1,0 +1,471 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Zlink.Web</name>
+    </assembly>
+    <members>
+        <member name="M:Zlink.Web.Areas.content.Controllers.Api.ContentApiController.LikeToggle(System.Guid)">
+            <summary>
+            文章点赞
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController">
+            <summary>
+            活动Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.List(Zlink.ViewModel.ActivityManager.ActivitySearcher)">
+            <summary>
+            获取活动列表
+            </summary>
+            <param name="searcher">搜索条件</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.Detail(Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.ActivityIdRequest)">
+            <summary>
+            获取活动详情
+            </summary>
+            <param name="request">活动ID请求</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.Grab(Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.ActivityIdRequest)">
+            <summary>
+            抢单
+            </summary>
+            <param name="request">抢单请求</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.Favorite(Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.ActivityIdRequest)">
+            <summary>
+            收藏/取消收藏
+            </summary>
+            <param name="request">收藏请求</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.MyFavorites(Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.PageRequest)">
+            <summary>
+            获取我的收藏列表
+            </summary>
+            <param name="request">分页请求</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.MyGrabs(Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.MyGrabsRequest)">
+            <summary>
+            获取我的抢单记录
+            </summary>
+            <param name="request">分页请求</param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.IdRequest">
+            <summary>
+            ID请求基类
+            </summary>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.ActivityIdRequest">
+            <summary>
+            活动ID请求
+            </summary>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.PageRequest">
+            <summary>
+            分页请求
+            </summary>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.ActivityApi.ActivityController.MyGrabsRequest">
+            <summary>
+            我的抢单记录请求
+            </summary>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController">
+            <summary>
+            商业机会Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.DoAdd(Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs)">
+            <summary>
+            商业机会增加接口
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.Delete(System.Guid)">
+            <summary>
+            删除商业机会
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.Details(System.Guid)">
+            <summary>
+            商业机会详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.List(Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunitySearcher)">
+            <summary>
+            获取商业机会列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.ListLog(Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogSearcher)">
+            <summary>
+            日志列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.UpdateLog(Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs)">
+            <summary>
+            日志修改，提交id和备注
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.UpdateLogDetails(System.Guid)">
+            <summary>
+            日志详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.BusinessOpportunityController.UpdateLogDelete(System.Guid)">
+            <summary>
+            删除日志
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CompanyInfoApiController">
+            <summary>
+            单位管理Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CompanyInfoApiController.DoDelete(System.Guid)">
+            <summary>
+            删除单位管理
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CompanyInfoApiController.DoDetails(System.Guid)">
+            <summary>
+            单位管理详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CompanyInfoApiController.DoList(Zlink.ViewModel.Company.CompanyInfoVMs.CompanyInfoSearcher)">
+            <summary>
+            获取单位管理列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerTableApiController">
+            <summary>
+            客户管理Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerTableApiController.DoAdd(Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs)">
+            <summary>
+            客户管理增加接口
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerTableApiController.Delete(System.Guid)">
+            <summary>
+            删除客户管理
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerTableApiController.Details(System.Guid)">
+            <summary>
+            客户管理详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerTableApiController.List(Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableSearcher)">
+            <summary>
+            获取客户管理列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerVisitsTableApiController">
+            <summary>
+            拜访记录Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerVisitsTableApiController.DoAdd(Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs)">
+            <summary>
+            拜访记录增加接口
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerVisitsTableApiController.Delete(System.Guid)">
+            <summary>
+            删除拜访记录
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerVisitsTableApiController.Details(System.Guid)">
+            <summary>
+            拜访管理详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.CustomerVisitsTableApiController.List(Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableSearcher)">
+            <summary>
+            获取拜访管理列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController">
+            <summary>
+            行业机会Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.DoAdd(Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs)">
+            <summary>
+            行业机会增加接口
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.Delete(System.Guid)">
+            <summary>
+            删除行业机会
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.Details(System.Guid)">
+            <summary>
+            行业机会详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.List(Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunitySearcher)">
+            <summary>
+            获取行业机会列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.ProjectTypeList">
+            <summary>
+            类型列表
+            </summary>
+            <param name="searcher"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.UpdateLog(Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityLogVMs)">
+            <summary>
+            日志修改，提交id和备注
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.UpdateLogDetails(System.Guid)">
+            <summary>
+            日志详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.CompanyApi.IndustryOpportunityController.UpdateLogDelete(System.Guid)">
+            <summary>
+            删除日志
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.HomeApi.HomeDaiBanApiController">
+            <summary>
+            首页待办Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.HomeApi.HomeDaiBanApiController.DoDaiBan">
+            <summary>
+            首页拜访记录待办Api接口,今天跟未来一天
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.HomeApi.HomeDaiBanApiController.DoDaiBanList(Zlink.ViewModel.ProjectManager.HomeDaiBanManager.HomeDaiBanSearcher)">
+            <summary>
+            首页拜访记录待办Api接口,今天跟未来一天
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController">
+            <summary>
+            用户登录Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.Login(Zlink.ViewModel.ProjectManager.UserLoginManager.UserLoginVMs)">
+            <summary>
+            用户登录入口
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.WxLogin(System.String)">
+            <summary>
+            老师微信公众号授权登录
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.WxMiniAppLogin(Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniAppLoginVMs)">
+            <summary>
+            微信小程序授权登录
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.BindPhone(Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs)">
+            <summary>
+            绑定手机号
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.SendVerifyCode(Zlink.ViewModel.ProjectManager.UserLoginManager.SendVerifyCodeVMs)">
+            <summary>
+            发送验证码
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.WxBangDing">
+            <summary>
+            微信小程序绑定Api
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.LoginApi.UserLoginApiController.WxJieBang">
+            <summary>
+            微信小程序解绑Api
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Areas.ProjectManagerApi.SettingApi.SettingTabApiController">
+            <summary>
+            选项下拉Api接口
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Areas.ProjectManagerApi.SettingApi.SettingTabApiController.SettingTabList">
+            <summary>
+            选项下拉
+            </summary>
+            <param name="vm"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.Api.CommonApiController.ChangeRole(System.String)">
+            <summary>
+            切换当前角色
+            </summary>
+            <param name="code">角色编号</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.Api.CommonApiController.CreateMpAuthUrl(Zlink.Web.Controllers.Api.CreateMpUrl)">
+             <summary>
+            创建一个公众号回调
+             </summary>
+             <param name="req"></param>
+             <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.Api.CommonApiController.WxLogin(System.String,System.String,System.String)">
+            <summary>
+            公众号授权登陆, 
+            </summary>
+            <param name="code">公众号获取的code</param>
+            <param name="state"></param>
+            <param name="returnUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.Api.CommonApiController.JsApi(System.String)">
+            <summary>
+            公众号jsapi 授权
+            </summary>
+            <param name="url"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.Api.CommonApiController.GetCompanyInfoName(System.Guid,System.String)">
+            <summary>
+            获取单位名称
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.CommController.GetMasterBySubSchool(System.Guid)">
+            <summary>
+            获取学校内的老师
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Web.Controllers.CommController.CleanCache">
+            <summary>
+            清除缓存
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Web.Filters.DuplicateLoginAtrrubute">
+            <summary>
+            防止网络抖动的重复提交，同一个用户同一个接口限制1秒一次请求
+            </summary>
+        </member>
+        <member name="T:Zlink.Web.Filters.WeaPasswordCheckAttribute">
+            <summary>
+            弱口令检测
+            </summary>
+        </member>
+        <member name="M:Zlink.Web.Startup.CSSelector(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext)">
+            <summary>
+            Wtm will call this function to dynamiclly set connection string
+            框架会调用这个函数来动态设定每次访问需要链接的数据库
+            </summary>
+            <param name="context">ActionContext</param>
+            <returns>Connection string key name</returns>
+        </member>
+        <member name="M:Zlink.Web.Startup.DataPrivilegeSettings">
+            <summary>
+            Set data privileges that system supports
+            设置系统支持的数据权限
+            </summary>
+            <returns>data privileges list</returns>
+        </member>
+        <member name="M:Zlink.Web.Startup.SubDirSelector(WalkingTec.Mvvm.Core.Support.FileHandlers.IWtmFileHandler)">
+            <summary>
+            Set sub directory of uploaded files
+            动态设置上传文件的子目录
+            </summary>
+            <param name="fh">IWtmFileHandler</param>
+            <returns>subdir name</returns>
+        </member>
+        <member name="M:Zlink.Web.Startup.ReloadUser(WalkingTec.Mvvm.Core.WTMContext,System.String)">
+            <summary>
+            Custom Reload user process when cache is not available
+            设置自定义的方法重新读取用户信息，这个方法会在用户缓存失效的时候调用
+            </summary>
+            <param name="context"></param>
+            <param name="account"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

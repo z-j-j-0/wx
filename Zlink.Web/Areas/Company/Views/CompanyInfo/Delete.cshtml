@@ -1,0 +1,20 @@
+﻿@model Zlink.ViewModel.Company.CompanyInfoVMs.CompanyInfoVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+	<wt:quote>@Localizer["Sys.DeleteConfirm"]</wt:quote>
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="基础信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.Name" />
+                <wt:display field="Entity.Address" />
+                <wt:display field="Entity.Type" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton theme=" ButtonThemeEnum.Warm" text="@Localizer["Sys.Delete"]"/>
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

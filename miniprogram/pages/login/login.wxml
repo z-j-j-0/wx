@@ -1,0 +1,69 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="title">活动抢单平台</text>
+    <text class="subtitle">欢迎登录</text>
+  </view>
+
+  <view class="login-form" wx:if="{{!showBindPhone}}">
+    <view class="form-tips">
+      <text class="tip-icon">ℹ️</text>
+      <text class="tip-text">使用微信授权登录</text>
+    </view>
+
+    <button
+      class="btn-auth btn-primary"
+      open-type="getUserInfo"
+      bindgetuserinfo="onGetUserInfo"
+      loading="{{loading}}">
+      <text class="btn-icon">👍</text>
+      <text>微信授权登录</text>
+    </button>
+
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="1" checked="{{agreed}}" />
+          <text>我已阅读并同意</text>
+          <text class="link">《用户协议》</text>
+          <text>和</text>
+          <text class="link">《隐私政策》</text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <view class="login-form" wx:if="{{showBindPhone}}">
+    <view class="form-tips">
+      <text class="tip-icon">📱</text>
+      <text class="tip-text">请输入手机号完成注册</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">手机号</text>
+      <input
+        class="input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        value="{{phone}}"
+        bindinput="onPhoneInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">昵称（选填）</text>
+      <input
+        class="input"
+        type="text"
+        maxlength="20"
+        placeholder="请输入昵称"
+        value="{{nickName}}"
+        bindinput="onNickNameInput" />
+    </view>
+
+    <button class="btn-bind btn-primary" bindtap="onBindPhone" loading="{{loading}}">
+      <text>确认注册</text>
+    </button>
+  </view>
+</view>

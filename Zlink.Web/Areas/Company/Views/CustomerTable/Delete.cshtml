@@ -1,0 +1,41 @@
+﻿@model Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:quote>@Localizer["Sys.DeleteConfirm"]</wt:quote>
+    <wt:fieldset>
+        <wt:panel title="基础信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.CompanyInfo.Name" />
+                <wt:display field="Entity.Name" />
+                <wt:display field="Entity.Phone" />
+                <wt:display field="Entity.Department" />
+                <wt:display field="Entity.Position" />
+
+            </wt:row>
+        </wt:panel>
+        <wt:panel title="相关信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+
+                <wt:display field="Entity.CustomersType" />
+                @if (Model.school)
+                {
+                    <wt:display field="Entity.User.Name" label-text="客户来源" />
+                }
+                else
+                {
+                    <wt:hidden field="Entity.User.Name" label-text="客户来源" />
+                }
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:display field="Entity.Customer_level" />
+                <wt:display field="Entity.Remark" />
+            </wt:row>
+        </wt:panel>
+    </wt:fieldset>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton theme=" ButtonThemeEnum.Warm" text="@Localizer["Sys.Delete"]" />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

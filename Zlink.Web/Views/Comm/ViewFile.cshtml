@@ -1,0 +1,186 @@
+﻿@model Zlink.ViewModel.HomeVMs.ViewFileVM
+@{
+    var videoExts = new string[] { "mp4", "avi", "mkv" };
+    var imgExts = new string[] { "jpg", "png", "gif", "jpge", "wepb" };
+    var officeExts = new string[] { "doc", "docx", "ppt", "pptx", "xls", "xlsx" };
+}
+<div class="viewfile">
+    <wt:tab selected-index="@Model.CurID">
+        <wt:tabheaders>
+            @foreach (var item in Model.Files)
+            {
+                <wt:tabheader title="<a title='@item.FileName'>@item.FileName</a>" />
+            }
+        </wt:tabheaders>
+        <wt:tabcontents>
+            @foreach (var item in Model.Files)
+            {
+                <wt:tabcontent>
+                    <div class="viewfile-container">
+                        <div class="viewfile-content">
+                            @if (item.FileExt.ToLower().Equals("pdf"))
+                            {
+                                <embed src="~/_Framework/GetFile?id=@(item.ID)&stream=true" style="width:100%;height:100%" type="application/pdf" />
+                            }
+                            else if (videoExts.Contains(item.FileExt.ToLower()))
+                            {
+                                <video id='FileObject@(item.ID)' controls='controls' style='width:100%' border=0 src='~/_Framework/GetFile?id=@(item.ID)&stream=true'></video>
+                            }
+                            else if (imgExts.Contains(item.FileExt.ToLower()))
+                            {
+                                <img id='FileObject@(item.ID)' data-rotate='0' data-scale='1' src='~/_Framework/GetFile?id=@(item.ID)&stream=true' />
+                            }
+                            else
+                            {
+                                <div>@(item.FileName).@(item.FileExt)文件不支持预览</div>
+                            }
+                        </div>
+                        @if (!item.FileExt.ToLower().Equals("pdf"))
+                        {
+                            <div class="viewfile-actions">
+                                <div class='actions'>
+                                    @if (imgExts.Contains(item.FileExt.ToLower()))
+                                    {
+                                        <a class="left" onclick="rotate('FileObject@(item.ID)',-90)" title="左旋转" href="javascript:///void(0)"><i class="layui-icon layui-icon-refresh-1"></i></a>
+                                        <a class="right" onclick="rotate('FileObject@(item.ID)',90)" title="右旋转" href="javascript:///void(0)"><i class="layui-icon layui-icon-refresh-1 "></i></a>
+                                        <a onclick="scale('FileObject@(item.ID)',-0.1)" title="缩小" href="javascript:///void(0)"><i class="layui-icon layui-icon-reduce-circle "></i></a>
+                                        <a onclick="scale('FileObject@(item.ID)',0.1)" title="放大" href="javascript:///void(0)"><i class="layui-icon layui-icon-add-circle "></i></a>
+                                    }
+
+                                    <a target='_blank' href='~/_Framework/GetFile?id=@(item.ID)' title="下载"><i class="layui-icon layui-icon-download-circle"></i>   </a>
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                </wt:tabcontent>
+            }
+        </wt:tabcontents>
+
+    </wt:tab>
+</div>
+<script>
+    function rotate(id, rotate) {
+        let item = document.getElementById(id)
+        let original = parseInt(item.getAttribute('data-rotate'));
+        let scale = parseFloat(item.getAttribute('data-scale'));
+        let r = rotate + original
+        item.setAttribute('data-rotate', r)
+        item.style.transform = 'rotate(' + r + 'deg) scale(' + scale + ')';
+    }
+    function scale(id, val) {
+        let item = document.getElementById(id)
+        let original = parseInt(item.getAttribute('data-rotate'));
+        let scale = parseFloat(item.getAttribute('data-scale'));
+
+        let r = scale + val
+        if (r <= 0.1) {
+            r = 0.1;
+        }
+        item.setAttribute('data-scale', r)
+        item.style.transform = 'rotate(' + original + 'deg)  scale(' + r + ')';
+    }
+</script>
+<style>
+    .viewfile .layui-tab {
+        margin: 0 0;
+        display: flex;
+        flex-direction: row;
+        border: none;
+        height: 100%;
+        position: relative;
+    }
+
+    .viewfile .layui-tab-title {
+        width: 220px;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex-direction: column;
+    }
+
+        .viewfile .layui-tab-title li {
+            text-overflow: ellipsis;
+            overflow: hidden;
+            display: block;
+        }
+
+    .viewfile .viewfile-content-main {
+        overflow: auto;
+        position: relative;
+        height: 100%;
+        display: flex;
+    }
+
+    .layui-show .viewfile-container {
+        display: block;
+        height: 100%;
+        position: relative;
+    }
+
+        .layui-show .viewfile-container .viewfile-content {
+            overflow-y: auto;
+            display: block;
+            height: 100%;
+            position: relative;
+        }
+
+        .layui-show .viewfile-container .viewfile-actions {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+            .layui-show .viewfile-container .viewfile-actions .actions {
+                display: flex;
+                background-color: #9999998c;
+                border-radius: 5px;
+                padding: 10px;
+            }
+
+    .viewfile .layui-show img {
+        width: 100%;
+    }
+
+    .viewfile .layui-show {
+        height: 100%;
+        overflow-y: auto;
+        width: 100%;
+    }
+
+
+    .viewfile .viewfile-actions .actions a {
+        margin-right: 10px;
+    }
+
+        .viewfile .viewfile-actions .actions a:last-child {
+            margin-right: 0px;
+        }
+
+    .viewfile .viewfile-actions .actions .left {
+        transform: rotateY(180deg) rotate(90deg);
+    }
+
+    .viewfile .viewfile-actions .actions .right {
+        transform: rotate(90deg);
+    }
+
+    .viewfile .viewfile-actions .layui-icon {
+        font-size: 24px;
+        color: #003366
+    }
+
+    .viewfile .layui-tab-card > .layui-tab-title .layui-this {
+        font-weight: bold;
+    }
+
+    .viewfile, .viewfile .layui-tab-content {
+        height: 100%;
+        width: 100%;
+        flex: 1;
+        padding: 0 0;
+        margin: 0;
+    }
+</style>
+

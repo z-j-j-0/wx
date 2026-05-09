@@ -1,0 +1,1255 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Zlink.ViewModel</name>
+    </assembly>
+    <members>
+        <member name="T:Zlink.ViewModel.account.MemberUserVMs.MemberUser_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.account.OauthVMs.Oauth_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityAdminSearcher">
+            <summary>
+            后台活动列表搜索条件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityAdminSearcher.ActivityName">
+            <summary>
+            活动名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityAdminSearcher.IsEnabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityAdminView">
+            <summary>
+            后台活动视图模型
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityAdminListVM">
+            <summary>
+            后台活动列表视图模型
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityAdminDetailVM">
+            <summary>
+            后台活动详情ViewModel
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivitySearcher">
+            <summary>
+            活动搜索条件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.Keyword">
+            <summary>
+            关键词搜索
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.OnlyFavorites">
+            <summary>
+            是否只看我的收藏
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.Page">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.Limit">
+            <summary>
+            每页数量
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.Count">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivitySearcher.PageCount">
+            <summary>
+            总页数
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityListVM">
+            <summary>
+            活动列表视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityListVM.Searcher">
+            <summary>
+            搜索条件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityListVM.EntityList">
+            <summary>
+            实体列表
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityListVM.ViewActivity">
+            <summary>
+            活动视图模型
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.ActivityListVM.DoSearch">
+            <summary>
+            执行搜索
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityDetailVM">
+            <summary>
+            活动详情视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.ID">
+            <summary>
+            活动ID
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.ActivityName">
+            <summary>
+            活动名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.ActivityTitle">
+            <summary>
+            活动标题
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.ActivityContent">
+            <summary>
+            活动内容
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.CustomerServiceQrCode">
+            <summary>
+            客服二维码
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.StartTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.Price">
+            <summary>
+            价格
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.OriginalPrice">
+            <summary>
+            原价
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.Location">
+            <summary>
+            活动地点
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.Status">
+            <summary>
+            活动状态：0-未开始，1-进行中，2-已结束
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.TotalCount">
+            <summary>
+            名额总数
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.Files">
+            <summary>
+            附件列表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.IsGrabbed">
+            <summary>
+            是否已抢单
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.IsFavorited">
+            <summary>
+            是否已收藏
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityDetailVM.GrabCount">
+            <summary>
+            抢单数量
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.ActivityDetailVM.GetDetail">
+            <summary>
+            获取详情
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityGrabVM">
+            <summary>
+            抢单视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityGrabVM.ActivityId">
+            <summary>
+            活动ID
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.ActivityGrabVM.DoGrab">
+            <summary>
+            执行抢单
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.ActivityFavoriteVM">
+            <summary>
+            收藏/取消收藏视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.ActivityFavoriteVM.ActivityId">
+            <summary>
+            活动ID
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.ActivityFavoriteVM.DoToggle">
+            <summary>
+            切换收藏状态
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.MyFavoritesVM">
+            <summary>
+            我的收藏列表视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyFavoritesVM.Page">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyFavoritesVM.Limit">
+            <summary>
+            每页数量
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyFavoritesVM.Count">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.MyFavoritesVM.GetMyFavorites">
+            <summary>
+            获取我的收藏
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ActivityManager.MyGrabsVM">
+            <summary>
+            我的抢单记录视图模型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyGrabsVM.Page">
+            <summary>
+            页码
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyGrabsVM.Limit">
+            <summary>
+            每页数量
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyGrabsVM.Status">
+            <summary>
+            状态筛选
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ActivityManager.MyGrabsVM.Count">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ActivityManager.MyGrabsVM.GetMyGrabs">
+            <summary>
+            获取我的抢单记录
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.CompanyInfoVMs.CompanyInfo_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataEmtity">
+            <summary>
+            修改留痕记录
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataEmtity.Data">
+            <summary>
+            老的数据
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataEmtity.NewData">
+            <summary>
+            新的数据
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataVM">
+            <summary>
+            留痕记录详情,传Id
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.OldData">
+            <summary>
+            老数据的登记表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.NewData">
+            <summary>
+            新数据的登记表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.OldCompanyInfoName">
+            <summary>
+            单位管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.NewCompanyInfoName">
+            <summary>
+            单位管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.CompanyInfoIdColor">
+            <summary>
+            单位名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.NameColor">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.PhoneColor">
+            <summary>
+            联系方式
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.DepartmentColor">
+            <summary>
+            所在部门
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.PositionColor">
+            <summary>
+            职位
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.Customer_levelColor">
+            <summary>
+            客户档案
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.CustomersTypeColor">
+            <summary>
+            客户档级
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.UserIdColor">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataNewView.RemarkColor">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTable_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableListVM.ParentId">
+            <summary>
+            父表id
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableListVM.List">
+            <summary>
+            1标识用户列表，2管理员、领导列表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTable_View.Name_view2">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableSearcher.Today">
+            <summary>
+            首页待拜访的标志
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableSearcher.UserId">
+            <summary>
+            客户来源
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM.CustomerHistoryDataListVm">
+            <summary>
+            修改留痕记录Vm
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM.ParentId">
+            <summary>
+            本表id，给子表的当作父表id
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM.school">
+            <summary>
+            定义一个变量，判断网页隐藏
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLog_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLog_View.Name_view">
+            <summary>
+            所属名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLog_View.UserName">
+            <summary>
+            推进人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogSearcher.IndustryOpportunityId">
+            <summary>
+            所属名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogSearcher.RecordTheme">
+            <summary>
+            推进主题
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogSearcher.RecordTime">
+            <summary>
+            推进时间
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogSearcher.UserId">
+            <summary>
+            推进人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogVM.Type">
+            <summary>
+            传List传1，获取商务类型的按钮，否则2是行业类型的
+            </summary>
+        </member>
+        <member name="F:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityBatchVM.List">
+            <summary>
+            传List传1，获取商务类型的按钮，否则是行业类型的
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunity_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="F:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityImportVM.list">
+            <summary>
+            如果list是1，生成行业机会，如果是2就生成商业机会
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityListVM.List">
+            <summary>
+            传List传1，获取商务类型的按钮，否则是行业类型的
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunity_View.CompanyInfoName">
+            <summary>
+            单位管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunity_View.UserName">
+            <summary>
+            机会负责人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunity_View.Actual_UserName">
+            <summary>
+            实际负责人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunitySearcher.ASCDESC">
+            <summary>
+            是否排序.true升序，false降序
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunitySearcher.UserId">
+            <summary>
+            机会负责人
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunitySearcher.Flag" -->
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM.Types">
+            <summary>
+            传List传1，获取商务类型的按钮，否则2是行业类型的
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM.ParentId">
+            <summary>
+            父表id
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTable_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableListVM.ParentId">
+            <summary>
+            父表id
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTable_View.Name_view">
+            <summary>
+            客户
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTable_View.Name_view2">
+            <summary>
+            拜访人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTable_View.Name_view3">
+            <summary>
+            实际拜访人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableSearcher.CustomerTableId">
+            <summary>
+            客户
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableSearcher.Actual_UserId">
+            <summary>
+            拜访人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableSearcher.Today">
+            <summary>
+            首页待拜访的标志
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.content.CommentsVMs.Comments_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.content.CommentsVMs.CommentsListVM.GetFor">
+            <summary>
+            评论列表的形式
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Zlink.ViewModel.content.CommentsVMs.CommentsView.TargetId">
+            <summary>
+            评论对象
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.content.CommentsVMs.CommentsView.TargetType">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.content.CommentsVMs.CommentsView.Content">
+            <summary>
+            评论内容
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.content.CommentsVMs.CommentsView.IsShow">
+            <summary>
+            后台审核控制
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.content.ContentCategoryVMs.ContentCategory_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.content.ContentVMs.Content_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.content.LikesVMs.Likes_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.demo.WorkflowDemoVMs.WorkflowDemo_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.Helpers.WxMpHelper.SendTemplateMessageAsync(System.String,System.String,System.String,System.String,System.Object,Senparc.Weixin.MP.AdvancedAPIs.TemplateMessage.TemplateModel_MiniProgram,System.Int32)">
+            <summary>
+            公众号发送模板消息
+            </summary>
+            <param name="accessTokenOrAppId">AccessToken或AppId（推荐使用AppId，需要先注册）</param>
+            <param name="openId">填接收消息的用户openid</param>
+            <param name="templateId">订阅消息模板ID</param>
+            <param name="url">（非必须）点击消息跳转的链接，需要有ICP备案</param>
+            <param name="data">消息正文，value为消息内容文本（200字以内），没有固定格式，可用\n换行，color为整段消息内容的字体颜色（目前仅支持整段消息为一种颜色）</param>
+            <param name="miniProgram">（非必须）跳小程序所需数据，不需跳小程序可不用传该数据</param>
+            <param name="timeOut">代理请求超时时间（毫秒）</param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.ViewModel.Message.Tasks.AutoDaiBanTiFyTask">
+            <summary>
+            定时任务提醒明天待拜访的（满足当日需要拜访+还未拜访的，每天9:00提醒）
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLog_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.JLMicroPayV2(System.String,System.String)">
+            <summary>
+            新版的嘉联支付只需要传入各个支付方式的必备参数，支付通道相关和订单相关的参数在方法内组装
+            </summary>
+            <param name="authCode">授权码</param>
+            <param name="orderTitle">订单标题</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.JLMicroPay(System.String)">
+            <summary>
+            todo 如果接口有异常则应该发起撤单
+            </summary>
+            <param name="authCode"></param>
+            <returns>返回的Code= 99 表示系统异常，</returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.JLRefund(Zlink.Model.Payment.PaymentLog)">
+            <summary>
+            嘉联退款
+            </summary>
+            <param name="paymentLog">要退款的支付记录</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.DoWxPayment(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            微信原生 JSApi小程序支付
+            </summary>
+            <param name="openId"></param>
+            <param name="notityUrl"></param>
+            <param name="userIp"></param>
+            <param name="wxapp">是否为小程序</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.DoWxMicropay(System.String)">
+            <summary>
+            微信扫码付，
+            </summary>
+            <param name="qrCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.JLRefundQuery">
+            <summary>
+            退款状态查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM.DoWxRefund(Zlink.Model.Payment.PaymentLog)">
+            <summary>
+            原生微信退款
+            </summary>
+            <param name="paymentLog"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CompanyInfoManager.CompanyInfoVMs.Name">
+            <summary>
+            单位名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CompanyInfoManager.CompanyInfoVMs.Address">
+            <summary>
+            单位地址
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CompanyInfoManager.CompanyInfoVMs.Type">
+            <summary>
+            客户类型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CompanyInfoManager.CompanyInfoVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.CompanyInfoId">
+            <summary>
+            单位管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Name">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Phone">
+            <summary>
+            联系方式
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Department">
+            <summary>
+            所在部门
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Position">
+            <summary>
+            职位
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Customer_level">
+            <summary>
+            客户档案
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.CustomersType">
+            <summary>
+            客户档级
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerTableManage.CustomerTableVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.CustomerTableId">
+            <summary>
+            客户管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.UserId">
+            <summary>
+            拜访人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.VisitDate">
+            <summary>
+            拜访日期
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Address">
+            <summary>
+            拜访地址（默认单位地址）
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Visit_Theme">
+            <summary>
+            拜访主题
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Actual_UserId">
+            <summary>
+            实际拜访人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Actual_VisitDate">
+            <summary>
+            实际拜访日期
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.FeedBack">
+            <summary>
+            拜访反馈
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Next_Visit">
+            <summary>
+            下次拜访日期
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.Remark">
+            <summary>
+            拜访备注
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.CustomerVisitsTableManager.CustomerVisitsTableVMs.isFlag">
+            <summary>
+            是否完成
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.HomeDaiBanManager.HomeDaiBanListVM">
+            <summary>
+            首页拜访记录待办Api接口,今天跟未来一天
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.HomeDaiBanManager.HomeDaiBan_View.CustomerTable_Name">
+            <summary>
+            客户名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Name">
+            <summary>
+            机会名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Source">
+            <summary>
+            来源 （可下拉客户选择，可手填）
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Type">
+            <summary>
+            机会阶段
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Types">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.CompanyInfoId">
+            <summary>
+            单位管理表
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.CompanyName">
+            <summary>
+            联系人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Phone">
+            <summary>
+            联系方式
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.UserId">
+            <summary>
+            机会负责人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Actual_UserId">
+            <summary>
+            实际负责人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Members">
+            <summary>
+            项目成员
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Remark">
+            <summary>
+            概要
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.Files">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.LastUpdated">
+            <summary>
+            预计开始时间,未来机会必填
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityVMs.IndustryType">
+            <summary>
+            机会档级
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.IndustryOpportunityId">
+            <summary>
+            所属名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.RecordTheme">
+            <summary>
+            推进主题
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.RecordTime">
+            <summary>
+            推进时间
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.UserId">
+            <summary>
+            推进人
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.Effect">
+            <summary>
+            达成效果
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.FeedBack">
+            <summary>
+            完成反馈
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.LogFiles">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.BusinessOpportunityLogVMs.isFlag">
+            <summary>
+            是否已完成
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.Name">
+            <summary>
+            项目名称
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.Type">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.Types">
+            <summary>
+            项目类型
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.Remark">
+            <summary>
+            备注
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityVMs.Files">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityLogVMs.Remark">
+            <summary>
+            备注内容
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityLogVMs.LogFiles">
+            <summary>
+            附件
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityLogVMs.id">
+            <summary>
+            传ID过来是修改，否则新增
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.IndustryOpportunityManage.IndustryOpportunityLogVMs.IndustryOpportunityId">
+            <summary>
+            父表id
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs">
+            <summary>
+            绑定手机号ViewModel
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs.TempToken">
+            <summary>
+            临时令牌（用于获取openid）
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs.Phone">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs.NickName">
+            <summary>
+            用户昵称（可选）
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ProjectManager.UserLoginManager.BindPhoneVMs.DoBind">
+            <summary>
+            绑定手机号并注册/登录
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.UserLoginManager.SendVerifyCodeVMs">
+            <summary>
+            发送验证码ViewModel
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.SendVerifyCodeVMs.Phone">
+            <summary>
+            手机号
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ProjectManager.UserLoginManager.SendVerifyCodeVMs.DoSend">
+            <summary>
+            发送验证码
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.UserLoginManager.UserLoginVMs">
+            <summary>
+            老师用户登陆
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.UserLoginVMs.UserName">
+            <summary>
+            输入用户名
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.UserLoginVMs.Password">
+            <summary>
+            输入密码
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.UserLoginVMs.code">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ProjectManager.UserLoginManager.UserWxMPLoginVMs.DoWxMPLoginAsync">
+            <summary>
+            用户微信公众号授权登陆
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniUserInfo">
+            <summary>
+            小程序用户信息
+            </summary>
+        </member>
+        <member name="T:Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniAppLoginVMs">
+            <summary>
+            小程序登录ViewModel
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniAppLoginVMs.Code">
+            <summary>
+            微信小程序登录code
+            </summary>
+        </member>
+        <member name="P:Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniAppLoginVMs.UserInfo">
+            <summary>
+            用户信息（昵称、头像）
+            </summary>
+        </member>
+        <member name="M:Zlink.ViewModel.ProjectManager.UserLoginManager.WxMiniAppLoginVMs.DoWxMiniAppLoginAsync">
+            <summary>
+            小程序授权登录
+            </summary>
+        </member>
+        <member name="M:Zlink.Extensions.ControllerBaseExtension.SetWxSession(WalkingTec.Mvvm.Core.WTMContext,System.Collections.Generic.IDictionary{System.String,System.String})">
+            <summary>
+            存储微信小程序登录得到的session,有效期3天
+            </summary>
+            <param name="self"></param>
+            <param name="session"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.ControllerBaseExtension.GetWxSession(WalkingTec.Mvvm.Core.WTMContext)">
+            <summary>
+            获取微信session
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.ControllerBaseExtension.WxDecrypt(WalkingTec.Mvvm.Core.WTMContext,System.String,System.String)">
+            <summary>
+            解密微信数据
+            </summary>
+            <param name="self"></param>
+            <param name="iv"></param>
+            <param name="encryptedData"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Zlink.Extensions.LoginLimitCheckExtension">
+            <summary>
+            登录锁检测
+            </summary>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.IpLocked(WalkingTec.Mvvm.Mvc.BaseController,System.Int32)">
+            <summary>
+            检测IP是不是被锁定返回true表示错误太多了。ip
+            ip 锁定后必须等待到时间才会解锁
+            </summary>
+            <param name="context"></param>
+            <param name="maxTimes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AddIpLock(WalkingTec.Mvvm.Mvc.BaseController,System.Int32)">
+            <summary>
+            添加ip的错误次数
+            </summary>
+            <param name="context"></param>
+            <param name="lockSec">锁定的时间</param>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AccountLocked(WalkingTec.Mvvm.Mvc.BaseController,System.String,System.Int32)">
+            <summary>
+            判断账号是否因为错误次数太多而被锁定
+            </summary>
+            <param name="context"></param>
+            <param name="userName"></param>
+            <param name="maxTimes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AddAccountLocke(WalkingTec.Mvvm.Mvc.BaseController,System.String,System.Int32)">
+            <summary>
+            添加账号的错误次数
+            </summary>
+            <param name="context"></param>
+            <param name="lockSec"></param>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.CleanAccountLock(WalkingTec.Mvvm.Mvc.BaseController,System.String)">
+            <summary>
+            清除账号的锁定
+            </summary>
+            <param name="context"></param>
+            <param name="userName"></param>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.IpLocked(WalkingTec.Mvvm.Mvc.BaseApiController,System.Int32)">
+            <summary>
+            检测IP是不是被锁定返回true表示错误太多了。ip
+            ip 锁定后必须等待到时间才会解锁
+            </summary>
+            <param name="context"></param>
+            <param name="maxTimes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AddIpLock(WalkingTec.Mvvm.Mvc.BaseApiController,System.Int32)">
+            <summary>
+            添加ip的错误次数
+            </summary>
+            <param name="context"></param>
+            <param name="lockSec">锁定的时间</param>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AccountLocked(WalkingTec.Mvvm.Mvc.BaseApiController,System.String,System.Int32)">
+            <summary>
+            判断账号是否因为错误次数太多而被锁定
+            </summary>
+            <param name="context"></param>
+            <param name="userName"></param>
+            <param name="maxTimes"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.AddAccountLocke(WalkingTec.Mvvm.Mvc.BaseApiController,System.String,System.Int32)">
+            <summary>
+            添加账号的错误次数
+            </summary>
+            <param name="context"></param>
+            <param name="lockSec"></param>
+        </member>
+        <member name="M:Zlink.Extensions.LoginLimitCheckExtension.CleanAccountLock(WalkingTec.Mvvm.Mvc.BaseApiController,System.String)">
+            <summary>
+            清除账号的锁定
+            </summary>
+            <param name="context"></param>
+            <param name="userName"></param>
+        </member>
+        <member name="M:Zlink.Extensions.ModelStateExtension.GetErrorString(Microsoft.AspNetCore.Mvc.ModelBinding.ModelStateDictionary)">
+            <summary>
+            获取ModelState的报错信息
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.ZlinkDCExtension.DPWhereOr``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Linq.Expressions.Expression{System.Func{``0,System.Object}}[])">
+            <summary>
+            为查询语句添加关联表的权限过滤
+            </summary>
+            <typeparam name="T">源数据类</typeparam>
+            <param name="baseQuery">源Query</param>
+            <param name="wtmcontext"></param>
+            <param name="IdFields">关联表外键,当有多个时，用or 语句连接</param>
+            <returns>修改后的查询语句</returns>
+        </member>
+        <member name="M:Zlink.Extensions.ZlinkDCExtension.DPWhereGroup``1(System.Linq.IQueryable{``0},WalkingTec.Mvvm.Core.WTMContext,System.Boolean)">
+            <summary>
+            自动加上本部门的数据过滤，实体继承 IUserGroup 的才会加。
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="baseQuery"></param>
+            <param name="wtmcontext"></param>
+            <param name="containSubGroup">是否包含下级部门的</param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.ZlinkDCExtension.GetChildren(System.Collections.Generic.List{WalkingTec.Mvvm.Core.Support.Json.SimpleGroup},System.Guid)">
+            <summary>
+            获取所有的下级部门
+            </summary>
+            <param name="groups"></param>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Zlink.Extensions.ZlinkListVMExtentsion.GetApiResult``1(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,WalkingTec.Mvvm.Core.BaseSearcher},System.Boolean)">
+            <summary>
+             从ListVM的搜索结果中生成符合分页结果的API 结果列表
+             
+            </summary>
+            <typeparam name="T">Model type</typeparam>
+            <param name="self">a listvm</param>
+            <param name="PlainText">true to return plain text, false to return formated html, such as checkbox,buttons ...</param>
+            <returns>json string</returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:Zlink.Extensions.ZlinkVMExtentsion" -->
+        <member name="M:Zlink.Web.ViewModel.HomeVMs.RegVM.DoReg">
+            <summary>
+            进行登录
+            </summary>
+            <returns>登录用户的信息</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Admin.ViewModels.DataPrivilegeVMs.DataPrivilegeListVM.GetSearchQuery">
+            <summary>
+            查询结果
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkMenuVMs.FrameworkActionListVM.GetSearchQuery">
+            <summary>
+            查询结果
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkTenantVMs.FrameworkTenant_BatchEdit">
+            <summary>
+            Class to define batch edit fields
+            </summary>
+        </member>
+    </members>
+</doc>

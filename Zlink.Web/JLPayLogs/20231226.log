@@ -1,0 +1,31 @@
+2023/12/26 下午5:29:53:码付加机请求
+2023/12/26 下午5:29:53:待加签串:
+5033637191102
+
+2023/12/26 下午5:29:53:加密结果:
+FtHzAhgS1WUpZK/tl2mF8VPjMT4avVVQ6PCEGziQl8LYnZRYtfnCsY4deKexNcTeaN9dtnp6AtjUd8OBadCyfhHSmFYzCpQEsEWbzW6yM3raQKnZx5kAayN7iAI+EP2z2++JnkmYVMy9j6a80rZU1Do2I4l+EJG6YHWR7HfuURY=
+
+2023/12/26 下午5:29:53:请求url: https://openapi.jlpay.com/access/merch/clientAddQrDevice
+请求内容：{"agentId":"50336371","msgTranCode":"MER009","source":"9","merchNo":"11","areaCode":"2asd 12","detAddress":"1","signMethod":"02","remark":"新增终端","signData":"FtHzAhgS1WUpZK/tl2mF8VPjMT4avVVQ6PCEGziQl8LYnZRYtfnCsY4deKexNcTeaN9dtnp6AtjUd8OBadCyfhHSmFYzCpQEsEWbzW6yM3raQKnZx5kAayN7iAI+EP2z2++JnkmYVMy9j6a80rZU1Do2I4l+EJG6YHWR7HfuURY="}
+响应内容：{
+	"ret_msg":"商户信息不存在",
+	"ret_code":"V1"
+}
+---------
+
+2023/12/26 下午5:29:56:码付加机请求
+
+2023/12/26 下午5:29:56:待加签串:
+5033637191102
+
+2023/12/26 下午5:29:56:加密结果:
+FtHzAhgS1WUpZK/tl2mF8VPjMT4avVVQ6PCEGziQl8LYnZRYtfnCsY4deKexNcTeaN9dtnp6AtjUd8OBadCyfhHSmFYzCpQEsEWbzW6yM3raQKnZx5kAayN7iAI+EP2z2++JnkmYVMy9j6a80rZU1Do2I4l+EJG6YHWR7HfuURY=
+
+2023/12/26 下午5:29:56:请求url: https://openapi.jlpay.com/access/merch/clientAddQrDevice
+请求内容：{"agentId":"50336371","msgTranCode":"MER009","source":"9","merchNo":"11","areaCode":"","detAddress":"asdasdada","signMethod":"02","remark":"新增终端","signData":"FtHzAhgS1WUpZK/tl2mF8VPjMT4avVVQ6PCEGziQl8LYnZRYtfnCsY4deKexNcTeaN9dtnp6AtjUd8OBadCyfhHSmFYzCpQEsEWbzW6yM3raQKnZx5kAayN7iAI+EP2z2++JnkmYVMy9j6a80rZU1Do2I4l+EJG6YHWR7HfuURY="}
+响应内容：{
+	"ret_msg":"商户信息不存在",
+	"ret_code":"V1"
+}
+---------
+

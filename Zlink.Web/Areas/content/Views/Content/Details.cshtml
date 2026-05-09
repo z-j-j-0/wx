@@ -1,0 +1,25 @@
+﻿@model Zlink.ViewModel.content.ContentVMs.ContentVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:display field="Entity.Title" />
+<wt:display field="Entity.SubTitle" />
+<wt:display field="Entity.Intro" />
+<wt:display field="Entity.Contents" />
+<wt:display field="Entity.Cat.Name" />
+<wt:display field="Entity.Published" />
+<wt:display field="Entity.SortOrder" />
+<wt:display field="Entity.OnTop" />
+<wt:display field="Entity.OnHoePage" />
+<wt:display field="Entity.PictureId" />
+<wt:display field="Entity.View" />
+<wt:display field="Entity.ContentFrom" />
+<wt:display field="Entity.Editor" />
+<wt:display field="Entity.PublishedTime" />
+<wt:display field="Entity.TenantCode" />
+</wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

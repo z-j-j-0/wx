@@ -1,0 +1,55 @@
+﻿@model Zlink.ViewModel.Company.VisitsTableVMs.VisitsTableVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="拜访信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:combobox field="Entity.CustomerTableId" items="AllCustomerTables" change-func="toSearch@(Model.UniqueId)" />
+                <wt:combobox field="Entity.UserId" items="AllUsers" />
+                <wt:datetime field="Entity.VisitDate" />
+                <wt:textbox field="Entity.Address" />
+                <wt:textbox field="Entity.Visit_Theme" />
+
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="如已拜访，可填写实际拜访情况">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:combobox field="Entity.Actual_UserId" items="AllActual_Users" />
+                <wt:datetime field="Entity.Actual_VisitDate" />
+                <wt:datetime field="Entity.Next_Visit" />
+                <wt:radio field="Entity.isFlag" />
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:textarea field="Entity.FeedBack" />
+                <wt:textarea field="Entity.Remark" />
+            </wt:row>
+        </wt:panel>
+    </div>
+
+        <wt:hidden field="Entity.ID" />
+        <wt:row align="AlignEnum.Right">
+            <wt:submitbutton />
+            <wt:closebutton />
+        </wt:row>
+</wt:form>
+<script>
+    function toSearch@(Model.UniqueId)(val){
+        console.log("点击刷新当前元素", val);
+        let formId = 'wtForm_@Model.UniqueId'
+        // let CustomerTableId = $('#' + formId).find("[name='Entity.CustomerTableId']").val();
+        let CustomerTableId = val.change[0].value;
+        let userId = "@Model.LoginUserInfo.UserId";
+        var url = '/api/common/GetCompanyInfoName?id=' + CustomerTableId;
+        $.getJSON(url, rsp => {
+            console.log("rsp", rsp)
+            if (rsp.Code == 0) {
+                $('#' + formId).find("[name='Entity.Address']").val(rsp.Data.Address);
+
+            } else {
+                layer.msg("获取数据失败");
+            }
+        })
+    }
+</script>

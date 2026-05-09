@@ -1,0 +1,1081 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WalkingTec.Mvvm.TagHelpers.LayUI</name>
+    </assembly>
+    <members>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.Size">
+            <summary>
+            按钮尺寸,默认为Normal
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.Theme">
+            <summary>
+            按钮风格,默认为Normal
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.Icon">
+            <summary>
+            按钮图标
+            图标字符串格式参考 http://www.layui.com/doc/element/icon.html
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.IsRound">
+            <summary>
+            是否圆角
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.Text">
+            <summary>
+            按钮文字
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseButtonTag.Click">
+            <summary>
+            点击事件调用的js方法，如doclick()
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseFieldTag.Field">
+            <summary>
+            绑定的字段 必填
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.BaseFieldTag.TipText">
+            <summary>
+            提示文字
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.TABLE_JSVAR_PREFIX">
+            <summary>
+            用于存储 DataTable render后返回的table变量的前缀
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.TABLE_ID_PREFIX">
+            <summary>
+            用于自动生成的 GridId 的前缀
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.TABLE_TOOLBAR_PREFIX">
+            <summary>
+            用于生成操作列
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.SearchPanelId">
+            <summary>
+            搜索面板 Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.TableJSVar">
+            <summary>
+            datatable 渲染之后返回对象的变量名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.HiddenCheckbox">
+            <summary>
+            设定复选框列 默认false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.HiddenGridIndex">
+            <summary>
+            设定复选框列 默认false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.CheckedAll">
+            <summary>
+            全部选中
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.CheckboxIndex">
+            <summary>
+            复选框在第几列
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Height" -->
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.MultiLine">
+            <summary>
+            设置单元格是否允许自动换行，默认为false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Width">
+            <summary>
+            设定容器宽度 默认值：'auto'
+            table容器的默认宽度是 auto，你可以借助该参数设置一个固定值，当容器中的内容超出了该宽度时，会自动出现横向滚动条。
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Url">
+            <summary>
+            接口地址
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Method">
+            <summary>
+            Http Request Method 默认 GET
+            <para>如果无需自定义HTTP类型，可不加该参数 <see cref="T:WalkingTec.Mvvm.TagHelpers.LayUI.HttpMethodEnum" /></para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Filter">
+            <summary>
+            查询条件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Data">
+            <summary>
+            直接赋值数据
+            <para>你也可以对表格直接赋值，而无需配置异步数据请求接口。他既适用于只展示一页数据，也非常适用于对一段已知数据进行多页展示。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.UseLocalData">
+            <summary>
+            直接从 ListVM的EntityList获取数据
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.DoneFunc">
+            <summary>
+            数据渲染完的回调
+            <para>无论是异步请求数据，还是直接赋值数据，都会触发该回调。你可以利用该回调做一些表格以外元素的渲染。</para>
+            <para>res:    如果是异步请求数据方式，res即为你接口返回的信息。</para>
+            <para>        如果是直接赋值的方式，res即为：{data: [], count: 99} data为当前页数据、count为数据总长度</para>
+            <para>curr:   得到当前页码</para>
+            <para>count:  得到数据总量</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.CheckedFunc">
+            <summary>
+            复选框选中事件
+            点击复选框时触发，回调函数返回一个object参数，携带的成员如下：
+            obj.checked //当前是否选中状态
+            obj.data    //选中行的相关数据
+            obj.type    //如果触发的是全选，则为：all，如果触发的是单选，则为：one
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Limits">
+            <summary>
+            每页数据量可选项
+            <para>默认值：[10, 20, 50, 80, 100, 150, 200]</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Limit">
+            <summary>
+            默认每页数量 20
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Loading">
+            <summary>
+            是否显示加载条 默认 true
+            <para>如果设置 false，则在切换分页时，不会出现加载条。该参数只适用于“异步数据请求”的方式（即设置了url的情况下）</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Skin">
+            <summary>
+            用于设定表格风格，若使用默认风格不设置该属性即可
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Even">
+            <summary>
+            隔行背景，默认true
+            <para>若不开启隔行背景，设置为false即可</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Size">
+            <summary>
+            用于设定表格尺寸，若使用默认尺寸不设置该属性即可
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.Editable">
+            <summary>
+            可编辑
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.VMType">
+            <summary>
+            VM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.NeedShowTotal">
+            <summary>
+            是否显示汇总行
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.NeedShowPrint">
+            <summary>
+            是否显示打印
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.NeedShowFilter">
+            <summary>
+            是否显示删选列按钮
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper._excludeParams">
+            <summary>
+            排除的搜索条件
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper._excludeTypes">
+            <summary>
+            排除的搜索条件类型，搜索条件数据源可能会存储在Searcher对象中
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableTagHelper.AddSubButton(System.String,System.Text.StringBuilder,System.Text.StringBuilder,System.Text.StringBuilder,WalkingTec.Mvvm.Core.BaseVM,WalkingTec.Mvvm.Core.GridAction,System.Boolean)">
+            <summary>
+            添加按钮
+            </summary>
+            <param name="vmQualifiedName"></param>
+            <param name="rowBtnStrBuilder"></param>
+            <param name="toolBarBtnStrBuilder"></param>
+            <param name="gridBtnEventStrBuilder"></param>
+            <param name="vm"></param>
+            <param name="item"></param>
+            <param name="isSub"></param>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSizeEnum">
+            <summary>
+            表格尺寸枚举
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSizeEnum.SM">
+            <summary>
+            小尺寸
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSizeEnum.LG">
+            <summary>
+            大尺寸
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSkinEnum">
+            <summary>
+            表格风格枚举
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSkinEnum.Line">
+            <summary>
+            行边框风格
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSkinEnum.Row">
+            <summary>
+            列边框风格
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DataTableSkinEnum.Nob">
+            <summary>
+            无边框风格
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.HttpMethodEnum">
+            <summary>
+            HTTP Method 
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.HttpMethodEnum.GET">
+            <summary>
+            HTTP GET Method
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.HttpMethodEnum.POST">
+            <summary>
+            HTTP POST Method
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.CheckBoxTagHelper.Items">
+            <summary>
+            选项
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.CheckBoxTagHelper.ChangeFunc">
+            <summary>
+            改变选择时触发的js函数，func(data)格式;
+            <para>
+            data.elem得到checkbox原始DOM对象
+            </para>
+            <para>
+            data.elem.checked是否被选中，true或者false
+            </para>
+            <para>
+            data.value复选框value值，也可以通过data.elem.value得到
+            </para>
+            <para>
+            othis得到美化后的DOM对象
+            </para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.ColorPickerTagHelper.ChangeFunc">
+            <summary>
+            改变选择时触发的js函数，func(data)格式;
+            <para>
+            data为所选颜色;
+            </para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.ComboBoxTagHelper.EnableSearch">
+            <summary>
+            启用搜索
+            注意：多选与搜索不能同时启用
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.ComboBoxTagHelper.MultiSelect">
+            <summary>
+            是否多选
+            默认根据Field 绑定的值类型进行判断。Array or List 即多选，否则单选
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.ComboBoxTagHelper.ChangeFunc">
+            <summary>
+            改变选择时触发的js函数，func(data)格式;
+            <para>
+            data.elem得到select原始DOM对象;
+            </para>
+            <para>
+            data.value得到被选中的值;
+            </para>
+            <para>
+            data.othis得到美化后的DOM对象;
+            </para>
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeLangEnum.CN">
+            <summary>
+            中文版，默认
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeLangEnum.EN">
+            <summary>
+            即英文版
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Type">
+            <summary>
+            控件选择类型
+            默认值：date
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Range">
+            <summary>
+            开启时间范围选择，默认 分隔符为 ~
+            默认值：false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.RangeSplit">
+            <summary>
+            时间范围分隔符 默认 ~
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Max">
+            <summary>
+            Max
+            1.  如果值为字符类型，则：年月日必须用 -（中划线）分割、时分秒必须用 :（半角冒号）号分割。这里并非遵循 format 设定的格式
+            2.  如果值为整数类型，且数字＜86400000，则数字代表天数，如：min: -7，即代表最小日期在7天前，正数代表若干天后
+            3.  如果值为整数类型，且数字 ≥ 86400000，则数字代表时间戳，如：max: 4073558400000，即代表最大日期在：公元3000年1月1日
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Min">
+            <summary>
+            Min
+            1.  如果值为字符类型，则：年月日必须用 -（中划线）分割、时分秒必须用 :（半角冒号）号分割。这里并非遵循 format 设定的格式
+            2.  如果值为整数类型，且数字 ＜ 86400000，则数字代表天数，如：min: -7，即代表最小日期在7天前，正数代表若干天后
+            3.  如果值为整数类型，且数字 ≥ 86400000，则数字代表时间戳，如：max: 4073558400000，即代表最大日期在：公元3000年1月1日
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Format">
+            <summary>
+            自定义格式 默认值：yyyy-MM-dd
+            yyyy    年份，至少四位数。如果不足四位，则前面补零
+            y       年份，不限制位数，即不管年份多少位，前面均不补零
+            MM      月份，至少两位数。如果不足两位，则前面补零。
+            M       月份，允许一位数。
+            dd      日期，至少两位数。如果不足两位，则前面补零。
+            d       日期，允许一位数。
+            HH      小时，至少两位数。如果不足两位，则前面补零。
+            H       小时，允许一位数。
+            mm      分钟，至少两位数。如果不足两位，则前面补零。
+            m       分钟，允许一位数。
+            ss      秒数，至少两位数。如果不足两位，则前面补零。
+            s       秒数，允许一位数。
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.ZIndex">
+            <summary>
+            层叠顺序
+            类型：Number，默认值：66666666
+            一般用于解决与其它元素的互相被遮掩的问题。如果 position 参数设为 static 时，该参数无效。
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.ShowBottom">
+            <summary>
+            是否显示底部栏
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.ConfirmOnly">
+            <summary>
+            只出现确定按钮
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Lang">
+            <summary>
+            语言 默认CN
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Calendar">
+            <summary>
+            是否显示公历节日
+            内置了一些我国通用的公历重要节日，通过设置 true 来开启。国际版不会显示。
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.Mark">
+            <summary>
+            标注重要日子
+            标注          格式                    说明
+            每年的日期   {'0-9-18': '国耻'}        0 即代表每一年
+            每月的日期   {'0-0-15': '中旬'}        0-0 即代表每年每月（layui 2.1.1/layDate 5.0.4 新增）
+            特定的日期   {'2017-8-21': '发布'}     -
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.ReadyFunc">
+            <summary>
+            控件初始打开的回调，控件在打开时触发。
+            回调返回2个参数：初始的日期时间对象、当前实例对象
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.ChangeFunc">
+            <summary>
+            日期时间被切换后的回调
+            年月日时间被切换时都会触发。
+            回调返回4个参数，分别代表：生成的值、日期时间对象、结束的日期时间对象、当前实例对象
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.DateTimeTagHelper.DoneFunc">
+            <summary>
+            控件选择完毕后的回调
+            点击日期、清空、现在、确定均会触发。
+            回调返回4个参数，分别代表：生成的值、日期时间对象、结束的日期时间对象、当前实例对象
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:WalkingTec.Mvvm.TagHelpers.LayUI.DownloadTemplateButtonTagHelper.QueryString" -->
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.FormTagHelper.Url">
+            <summary>
+            提交表单的Url
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.FormTagHelper.Vm">
+            <summary>
+            表单绑定的Vm
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.FormTagHelper.BeforeSubmit">
+            <summary>
+            提交前调用的js
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.FormTagHelper.OldPost">
+            <summary>
+            使用传统表单提交方式提交，而不使用 AJAX 提交
+            比如登陆页面，提交后校验成功会跳转其他页面，而不是返会 PartialView
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.FormTagHelper.LabelWidth">
+            <summary>
+            设置表单内控件前面label的长度，默认为80
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper">
+            <summary>
+            layui多文件上传
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.FileSize">
+            <summary>
+            限定上传文件大小，单位K
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.UploadType">
+            <summary>
+            上传文件类别
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.ThumbWidth">
+            <summary>
+            当上传文件类别为ImageFile时，指定缩小的宽度，框架会使用缩小后的图片保存
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.ThumbHeight">
+            <summary>
+            当上传文件类别为ImageFile时，指定缩小的高度，框架会使用缩小后的图片保存
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.ShowPreview">
+            <summary>
+            是否使用缩略图预览，当上传文件类别为ImageFile时，默认为true
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.PreviewWidth">
+            <summary>
+            如果使用缩略图预览，指定缩略图宽度，默认64
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.PreviewHeight">
+            <summary>
+            如果使用缩略图预览，指定缩略图高度，默认64
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.MultiUploadTagHelper.NumFileOnce">
+            <summary>
+            同时上传的文件数（0不限制）
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.RadioTagHelper.ChangeFunc">
+            <summary>
+            改变选择时触发的js函数，func(data)格式;
+            <para>
+            data.elem得到radio原始DOM对象
+            </para>
+            <para>
+            data.value被点击的radio的value值
+            </para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.EmptyText">
+            <summary>
+            EmptyText
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.SelectButtonText">
+            <summary>
+            按钮文本
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.SelectButtonWidth">
+            <summary>
+            选择按钮宽度，默认50
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.WindowTitle">
+            <summary>
+            标题
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.Display">
+            <summary>
+            显示
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.WindowWidth">
+            <summary>
+            宽
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.WindowHeight">
+            <summary>
+            高
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.MultiSelect">
+            <summary>
+            是否多选
+            默认根据Field 绑定的值类型进行判断。Array or List 即多选，否则单选
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.ListVM">
+            <summary>
+            ListVM
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.TextBind">
+            <summary>
+            文本显示字段
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.ValBind">
+            <summary>
+            暂时无用 默认 Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.Paras">
+            <summary>
+            用于指定弹出窗口的搜索条件，多条件逗号分隔，例如Searcher.Con1=a,Searcher.Con2=b
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper.BeforeOnpenDialogFunc">
+            <summary>
+            弹出窗口之前运行的js函数
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper._excludeParams">
+            <summary>
+            排除的搜索条件
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.Form.SelectorTagHelper._excludeTypes">
+            <summary>
+            排除的搜索条件类型，搜索条件数据源可能会存储在Searcher对象中
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.SEARCH_BTN_ID_PREFIX">
+            <summary>
+            搜索按钮前缀
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.RESET_BTN_ID_PREFIX">
+            <summary>
+            重置按钮前缀
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.GridId">
+            <summary>
+            关联的 Grid 组件的 Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.ChartId">
+            <summary>
+            关联的 Chart 组件的 Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.SearchBtnId">
+            <summary>
+            搜索按钮Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.ResetBtnId">
+            <summary>
+            Reset button Id
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.ResetBtn">
+            <summary>
+            重置按钮
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SearchPanelTagHelper.Expanded">
+            <summary>
+            Is expanded
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTypeEnum">
+            <summary>
+            滑块类型
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper">
+            <summary>
+            划块
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Field1">
+            <summary>
+            绑定的字段 必填
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.SliderType">
+            <summary>
+            滑块类型，可选值有：default（水平滑块）、vertical（垂直滑块）
+            默认为 default（水平滑块）
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Min">
+            <summary>
+            滑动条最小值
+            默认为 0
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Max">
+            <summary>
+            滑动条最大值
+            默认为 100
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.DefaultValue">
+            <summary>
+            滑块初始值，默认为数字
+            若开启了滑块为范围拖拽（即 Field1 绑定到属性上了），则需赋值数组，异表示开始和结尾的区间，如：value: [30, 60]
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Step">
+            <summary>
+            拖动的步长
+            默认为正整数 1
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.ShowStep">
+            <summary>
+            是否显示间断点
+            默认 false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Tips">
+            <summary>
+            是否显示文字提示
+            默认 true
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Input">
+            <summary>
+            是否显示输入框（注意：若 Field1 绑定到属性上了 则强制无效）
+            点击输入框的上下按钮，以及输入任意数字后回车或失去焦点，均可动态改变滑块
+            默认 false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.SliderHeight">
+            <summary>
+            滑动条高度，需配合 SliderType:Vertical 参数使用
+            默认 200
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.Theme">
+            <summary>
+            主题颜色，以便用在不同的主题风格下
+            默认 #009688
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.ChangeFunc">
+            <summary>
+            数值改变的回调
+            在滑块数值被改变时触发。该回调非常重要，可动态获得滑块当前的数值。你可以将得到的数值，赋值给隐藏域，或者进行一些其它操作。
+            param0: 当前值
+            param1: 当前 slider 实例
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SliderTagHelper.OnTipsFunc">
+            <summary>
+            当鼠标放在圆点和滑块拖拽时均会触发提示层。
+            其默认显示的文本是它的对应数值，你也可以自定义提示内容
+            param0: 当前值
+            param1: 当前 slider 实例
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SwitchTagHelper.Value">
+            <summary>
+            可自定义值
+            选中时返回的就是默认的on
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SwitchTagHelper.Checked">
+            <summary>
+            可设定默认开
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:WalkingTec.Mvvm.TagHelpers.LayUI.SwitchTagHelper.LayText" -->
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.SwitchTagHelper.ChangeFunc">
+            <summary>
+            改变选择时触发的js函数，func(data)格式;
+            <para>
+            data.elem得到checkbox原始DOM对象
+            </para>
+            <para>
+            data.elem.checked是否被选中，true或者false
+            </para>
+            <para>
+            value开关value值，也可以通过data.elem.value得到
+            </para>
+            <para>
+            othis得到美化后的DOM对象
+            </para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TextBoxTagHelper.ChangeFunc">
+            <summary>
+            文本时触发的js函数，func(data)格式;
+            <para>
+            data得到文本;
+            </para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TextBoxTagHelper.DoneFunc">
+            <summary>
+            文本修改后焦点离开时触发的js函数，func(data)格式;
+            <para>
+            data得到文本;
+            </para>
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper">
+            <summary>
+            穿梭框
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.LeftTitle">
+            <summary>
+            左侧穿梭框上方标题
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.RightTitle">
+            <summary>
+            右侧穿梭框上方标题
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.Items">
+            <summary>
+            左侧穿梭框数据源
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.EnableSearch">
+            <summary>
+            启用搜索
+            默认 false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.NonePlaceholder">
+            <summary>
+            没有数据时的文案
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.SearchNonePlaceholder">
+            <summary>
+            搜索无匹配数据时的文案
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TransferTagHelper.ChangeFunc">
+            <summary>
+            当数据在左右穿梭时触发，回调返回当前被穿梭的数据
+            param0: 得到当前被穿梭的数据
+            param1: 如果数据来自左边，index 为 0，否则为 1
+            param2: 当前 transfer 实例
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.FileSize">
+            <summary>
+            限定上传文件大小，单位K
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.UploadType">
+            <summary>
+            上传文件类别
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.ShowProgress">
+            <summary>
+            是否显示进度条，默认为false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.ThumbWidth">
+            <summary>
+            当上传文件类别为ImageFile时，指定缩小的宽度，框架会使用缩小后的图片保存
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.ThumbHeight">
+            <summary>
+            当上传文件类别为ImageFile时，指定缩小的高度，框架会使用缩小后的图片保存
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.ShowPreview">
+            <summary>
+            是否使用缩略图预览，当上传文件类别为ImageFile时，默认为true
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.PreviewWidth">
+            <summary>
+            如果使用缩略图预览，指定缩略图宽度，默认64
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.UploadTagHelper.PreviewHeight">
+            <summary>
+            如果使用缩略图预览，指定缩略图高度，默认64
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.IsLink" -->
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.Target">
+            <summary>
+            跳转模式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.Url">
+            <summary>
+            跳转地址
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.WindowTitle">
+            <summary>
+            如果跳转模式是Layer，设置弹出窗口标题
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.WindowWidth">
+            <summary>
+            如果跳转模式是Layer，设置弹出窗口宽度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.WindowHeight">
+            <summary>
+            如果跳转模式是Layer，设置弹出窗口高度
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LinkButtonTagHelper.PostCurrentForm">
+            <summary>
+            如果按钮在表单内，则使用表单数据Post到Url中
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumnTypeEnum">
+            <summary>
+            LayuiColumnTypeEnum
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumnTypeEnum.Normal">
+            <summary>
+            常规列，无需设定
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumnTypeEnum.Checkbox">
+            <summary>
+            复选框列
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumnTypeEnum.Space">
+            <summary>
+            空列
+            </summary>
+        </member>
+        <member name="F:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumnTypeEnum.Numbers">
+            <summary>
+            序号列
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn">
+            <summary>
+            LayuiColumn
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.LAY_CHECKED">
+            <summary>
+            设定复选框列
+            <para>与 checkbox 参数搭配使用，如果设置 true，则表示复选框默认全部选中。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Toolbar">
+            <summary>
+            绑定工具条
+            <para>通常你需要在表格的每一行加上 查看、编辑、删除 这样类似的操作按钮，</para>
+            <para>而 tool 参数就是为此而生，你因此可以非常便捷地实现各种操作功能。</para>
+            <para>tool 参数和 templet 参数的使用方式完全类似，通常接受的是一个选择器，也可以是一段HTML字符。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Type">
+            <summary>
+            设定列类型。
+            可选值有：normal（常规列，无需设定）、
+            checkbox（复选框列）、
+            space（空列）、
+            numbers（序号列）。
+            注意：该参数为 layui 2.2.0 新增
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Field">
+            <summary>
+            设定字段名
+            <para>字段名的设定非常重要，且是表格数据列的唯一标识：</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Title">
+            <summary>
+            设定标题名称
+            <para>即表头各列的标题</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Width">
+            <summary>
+            设定列宽
+            <para>列宽的设定也通常是必须的（“特殊列”除外，如：复选框列、工具列等），它关系到表格的整体美观程度。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Event">
+            <summary>
+            //监听单元格事件
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Colspan">
+            <summary>
+            即横跨的单元格数，这种情况下不用设置field和width
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Rowspan">
+            <summary>
+            即纵向跨越的单元格数
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Sort">
+            <summary>
+            是否允许排序 (ASCII码排序)
+            <para>如果设置 true，则在对应的表头显示排序icon，从而对列开启排序功能。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Fixed">
+            <summary>
+            是否固定列
+            <para>如果设置 Left 或 Right，则对应的列将会被固定在左或右，不随滚动条而滚动。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Align">
+            <summary>
+            对齐方式
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.EditType">
+            <summary>
+            是否允许编辑
+            <para>如果设置 true，则对应列的单元格将会被允许编辑，目前只支持type="text"的input编辑。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Templet">
+            <summary>
+            自定义模板
+            <para>在默认情况下，单元格的内容是完全按照数据接口返回的content原样输出的，</para>
+            <para>如果你想对某列的单元格添加链接等其它元素，你可以借助该参数来轻松实现。</para>
+            <para>这是一个非常实用的功能，你的表格内容会因此而丰富多样。</para>
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.UnResize">
+            <summary>
+            列宽不可改变 默认false
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.LayuiColumn.Hide">
+            <summary>
+            隐藏列
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.TagHelpers.LayUI.MultiFileTagHelper">
+            <summary>
+            layui多文件上传
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.PanelTagHelper.Collapsed">
+            <summary>
+            是否合上，默认是展开状态
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TreeContainerTagHelper.ClickFunc">
+            <summary>
+            加载页面之前执行
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TreeContainerTagHelper.AutoLoad">
+            <summary>
+            自动加载首节点
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TreeContainerTagHelper.AutoLoadUrl">
+            <summary>
+            默认加载的页面
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TreeContainerTagHelper.AfterLoadEvent">
+            <summary>
+            加载页面之后执行
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.TagHelpers.LayUI.TreeTagHelper.ChangeFunc">
+            <summary>
+            勾选事件
+            </summary>
+            <summary>
+            勾选时触发的js函数名，func(data)格式;
+            <para>
+            data.arr得到当前选中数据数组;
+            </para>
+            <para>
+            data.change得到本次操作变化的数据数组
+            </para>
+            <para>
+            data.isadd得到本次操作是增加还是删除
+            </para>
+            </summary>
+        </member>
+    </members>
+</doc>

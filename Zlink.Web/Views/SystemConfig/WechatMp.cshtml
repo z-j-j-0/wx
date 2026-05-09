@@ -1,0 +1,12 @@
+﻿@model Zlink.ViewModel.KVVMS.WechatMpVM
+<wt:form vm="@Model" label-width="120">
+    <wt:textbox field="Entity.WxMpAppid" tip-text="服务器地址为:@(Model.ConfigInfo.AppSettings["SiteUrl"])/api/wxmp/handler" />
+    <wt:textbox field="Entity.WxMpSecret" />
+    <wt:textbox field="Entity.MpPending" label-text="客户拜访跟进提醒板" tip-text="在模板库中的类目模板搜索 “客户拜访跟进提醒” 选择编号“46442”,模板ID“HiKt42k8gGrTO6nxmk8nZSsMW64wwmdJBEgDqgZQp-Q” 的模板   />
+    <wt:textbox field="Entity.WxMpToken" />
+    <wt:textbox field="Entity.EncodingAESKey" />
+
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+    </wt:row>
+</wt:form>

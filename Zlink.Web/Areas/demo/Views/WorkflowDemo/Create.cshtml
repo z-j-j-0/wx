@@ -1,0 +1,16 @@
+﻿@model Zlink.ViewModel.demo.WorkflowDemoVMs.WorkflowDemoVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:combobox field="Entity.UserGroupId" items="AllUserGroups"/>
+<wt:textbox field="Entity.UserName" />
+<wt:textbox field="Entity.Phone" />
+<wt:textbox field="Entity.Days" />
+<wt:textbox field="Entity.Reason" />
+</wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

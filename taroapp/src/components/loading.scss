@@ -1,0 +1,7 @@
+.cu-load.load-modal taro-image-core {
+  width: 35px;
+  height: 35px;
+}
+.my-loading::after {
+  border-left: 3px solid var(--primary) !important;
+}

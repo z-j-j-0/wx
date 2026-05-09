@@ -1,0 +1,20 @@
+﻿global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Text;
+global using System.Threading.Tasks;
+global using WalkingTec.Mvvm.Core;
+global using WalkingTec.Mvvm.Mvc;
+global using WalkingTec.Mvvm.TagHelpers;
+global using Microsoft.EntityFrameworkCore;
+global using System.ComponentModel.DataAnnotations;
+global using WalkingTec.Mvvm.Core.Support;
+global using System.Security.Cryptography;
+global using System.Net.Http;
+
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.Extensions.Caching.Distributed;
+global using WalkingTec.Mvvm.Core.Extensions;
+global using System.Linq.Expressions;
+global using Microsoft.AspNetCore.Mvc.ModelBinding;
+global using Microsoft.AspNetCore.Http;

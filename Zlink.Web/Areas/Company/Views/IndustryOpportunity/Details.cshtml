@@ -1,0 +1,13 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:display field="Entity.Name" />
+<wt:display field="Entity.Type" />
+</wt:row>
+    <wt:grid vm="@Model.LogVm" url="/Company/IndustryOpportunityLog/Search" need-show-filter="false" need-show-print="false" height="400" />
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,14 @@
+﻿@model Zlink.ViewModel.KVVMS.SystemConfigVM
+<wt:form vm="@Model" label-width="120">
+    <wt:textbox field="Entity.BackEndQMapKey" tip-text="腾讯地图key" />
+    <wt:textbox field="Entity.AliAccessKeyId" />
+    <wt:textbox field="Entity.AliAccessKeySecret" />
+    <wt:textbox field="Entity.AliSignName" tip-text="短信的签名必须跟阿里云设置的一样" />
+    <wt:textbox field="Entity.AliVCodeTemplateCode" tip-text="模板可用变量 code:验证码" />
+    <wt:checkbox field="Entity.WeakPwdCheck" tip-text="开启之后当检测到弱口令则要求用户修改密码才可以继续使用" />
+    <wt:checkbox field="Entity.DuplicateLoginCheck" tip-text=" 开启重复登录检测之后，同一个账号只运行在一处地方登录" />
+
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+    </wt:row>
+</wt:form>

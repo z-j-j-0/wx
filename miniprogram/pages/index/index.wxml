@@ -1,0 +1,88 @@
+<!--pages/index/index.wxml-->
+<view class="index-container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input
+        class="input"
+        type="text"
+        placeholder="搜索活动"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch" />
+    </view>
+    <view class="tab-bar">
+      <view
+        class="tab-item {{onlyFavorites ? '' : 'active'}}"
+        bindtap="switchTab"
+        data-favorites="false">
+        <text>全部</text>
+      </view>
+      <view
+        class="tab-item {{onlyFavorites ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-favorites="true">
+        <text>我的收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list">
+    <view
+      class="activity-card"
+      wx:for="{{activities}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="title">{{item.activityName}}</text>
+        <view class="top-badge" wx:if="{{item.isTop}}">
+          <text>置顶</text>
+        </view>
+      </view>
+
+      <view class="card-body">
+        <text class="content">{{item.activityTitle}}</text>
+
+        <view class="info-row">
+          <text class="info-label">时间：</text>
+          <text class="info-value">{{item.startTime}} ~ {{item.endTime}}</text>
+        </view>
+
+        <view class="info-row">
+          <text class="info-label">抢单数：</text>
+          <text class="info-value">{{item.grabCount}}人</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <view class="left-info">
+          <text class="time">{{item.createTime}}</text>
+        </view>
+        <view class="right-actions">
+          <view
+            class="action-btn favorite {{item.isFavorited ? 'active' : ''}}"
+            catchtap="onToggleFavorite"
+            data-id="{{item.id}}">
+            <text>{{item.isFavorited ? '❤️' : '🤍'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{activities.length === 0 && !loading}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无活动</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{activities.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

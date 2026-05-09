@@ -1,0 +1,89 @@
+<!--pages/detail/detail.wxml-->
+<view class="detail-container">
+  <!-- 活动信息 -->
+  <view class="activity-card">
+    <view class="card-header">
+      <text class="title">{{detail.activityName}}</text>
+      <view class="favorite-btn" bindtap="onToggleFavorite">
+        <text>{{detail.isFavorited ? '❤️' : '🤍'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title">📋 活动标题</text>
+      </view>
+      <text class="content">{{detail.activityTitle}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title">📝 活动内容</text>
+      </view>
+      <text class="content">{{detail.activityContent}}</text>
+    </view>
+
+    <view class="section" wx:if="{{detail.startTime || detail.endTime}}">
+      <view class="section-title">
+        <text class="title">⏰ 活动时间</text>
+      </view>
+      <text class="content">{{detail.startTime}} ~ {{detail.endTime}}</text>
+    </view>
+
+    <view class="section" wx:if="{{detail.files && detail.files.length > 0}}">
+      <view class="section-title">
+        <text class="title">📎 附件</text>
+      </view>
+      <view class="file-list">
+        <view
+          class="file-item"
+          wx:for="{{detail.files}}"
+          wx:key="ID"
+          bindtap="onDownloadFile"
+          data-url="{{item.fileUrl}}">
+          <text class="file-icon">📄</text>
+          <text class="file-name">{{item.fileName}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 抢单区域 -->
+  <view class="grab-section" wx:if="{{detail.isEnabled}}">
+    <view class="grab-info">
+      <text class="grab-count">{{detail.grabCount}}</text>
+      <text class="grab-label">人已抢单</text>
+    </view>
+
+    <button
+      class="btn-grab {{detail.isGrabbed ? 'grabbed' : ''}}"
+      bindtap="onGrab"
+      disabled="{{detail.isGrabbed}}">
+      <text wx:if="{{!detail.isGrabbed}}">立即抢单</text>
+      <text wx:else>✓ 已抢单</text>
+    </button>
+  </view>
+
+  <!-- 联系客服区域 -->
+  <view class="contact-section" wx:if="{{showContact}}">
+    <view class="contact-title">
+      <text>📞 联系客服</text>
+    </view>
+    <view class="qrcode-container">
+      <image
+        class="qrcode"
+        src="{{detail.customerServiceQrCode}}"
+        mode="widthFix"
+        show-menu-by-longpress="true" />
+      </view>
+    <text class="contact-tip">长按识别二维码添加客服</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-actions">
+    <button class="action-btn" open-type="share">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">转发分享</text>
+    </button>
+  </view>
+</view>

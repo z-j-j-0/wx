@@ -1,0 +1,89 @@
+﻿@model Zlink.ViewModel.Company.CustomerHistoryDataVMs.CustomerHistoryDataVM
+@inject IStringLocalizer<Program> Localizer;
+<wt:form vm="@Model" label-width="120">
+    <wt:tab>
+        <wt:tabheaders>
+            <wt:tabheader title="补正后去向信息" />
+            <wt:tabheader title="补正前去向信息" />
+        </wt:tabheaders>
+        <wt:tabcontents>
+            @*补正后*@
+            <wt:tabcontent>
+                <wt:fieldset title="客户信息">
+                    <wt:row items-per-row="ItemsPerRowEnum.Two">
+                        <div style="@Model.Entity.CompanyInfoIdColor">
+                            <wt:display field="Entity.NewCompanyInfoName" />
+                        </div>
+                        <div style="@Model.Entity.NameColor">
+                            <wt:display field="Entity.NewData.Name" />
+                        </div>
+                        <div style="@Model.Entity.PhoneColor">
+                            <wt:display field="Entity.NewData.Phone" />
+                        </div>
+                        <div style="@Model.Entity.DepartmentColor">
+                            <wt:display field="Entity.NewData.Department" />
+                        </div>
+                        <div style="@Model.Entity.PositionColor">
+                            <wt:display field="Entity.NewData.Position" />
+                        </div>
+                        <div style="@Model.Entity.Customer_levelColor">
+                            <wt:display field="Entity.NewData.Customer_level" />
+                        </div>
+                        <div style="@Model.Entity.CustomersTypeColor">
+                            <wt:display field="Entity.NewData.CustomersType" />
+                        </div>
+                        <div style="@Model.Entity.UserIdColor">
+                            <wt:display field="Entity.NewData.UserId" />
+                        </div>
+                        <div style="@Model.Entity.RemarkColor">
+                            <wt:display field="Entity.NewData.Remark" />
+                        </div>
+                    </wt:row>
+                </wt:fieldset>
+            </wt:tabcontent>
+            @*补正前*@
+            <wt:tabcontent>
+                <wt:fieldset title="客户信息">
+                    <wt:row items-per-row="ItemsPerRowEnum.Two">
+                        <div style="@Model.Entity.CompanyInfoIdColor">
+                            <wt:display field="Entity.OldCompanyInfoName" />
+                        </div>
+                        <div style="@Model.Entity.NameColor">
+                            <wt:display field="Entity.OldData.Name" />
+                        </div>
+                        <div style="@Model.Entity.PhoneColor">
+                            <wt:display field="Entity.OldData.Phone" />
+                        </div>
+                        <div style="@Model.Entity.DepartmentColor">
+                            <wt:display field="Entity.OldData.Department" />
+                        </div>
+                        <div style="@Model.Entity.PositionColor">
+                            <wt:display field="Entity.OldData.Position" />
+                        </div>
+                        <div style="@Model.Entity.Customer_levelColor">
+                            <wt:display field="Entity.OldData.Customer_level" />
+                        </div>
+                        <div style="@Model.Entity.CustomersTypeColor">
+                            <wt:display field="Entity.OldData.CustomersType" />
+                        </div>
+                        <div style="@Model.Entity.UserIdColor">
+                            <wt:display field="Entity.OldData.UserId" />
+                        </div>
+                        <div style="@Model.Entity. RemarkColor">
+                            <wt:display field="Entity.OldData. Remark" />
+                        </div>
+                    </wt:row>
+                </wt:fieldset>
+                
+            </wt:tabcontent>
+        </wt:tabcontents>
+    </wt:tab>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>
+<style type="text/css">
+    #ListVm-gl_@Model.UniqueId .layui-form {
+        height: calc(100vh - 400px);
+    }
+</style>

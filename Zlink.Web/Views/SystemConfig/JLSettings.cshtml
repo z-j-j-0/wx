@@ -1,0 +1,28 @@
+@model Zlink.ViewModel.KVVMS.JLConfigVM
+<wt:form vm="@Model" label-width="120">
+   
+    <wt:row>
+        <wt:textbox field="Entity.MerchNo" />
+        <wt:textbox field="Entity.OrgCode" />
+        @*  <wt:textbox field="Entity.PriveteKeyPath" />
+        <wt:textbox field="Entity.PublicKeyPath" />
+      <wt:textbox field="Entity.PostUrl" />*@
+        <wt:textbox field="Entity.JSApiPath" />
+        <wt:textbox field="Entity.PathAuthStatus" />
+@*        <wt:textbox field="Entity.JLJsApiPathAuth" />
+        <wt:textbox field="Entity.PostQueryUrl" />
+        <wt:textbox field="Entity.RefundQueryUrl" />
+        <wt:textbox field="Entity.RefundUrl" />*@
+        @if (string.IsNullOrWhiteSpace(Model.Entity.TermNo))
+        {
+            <wt:quote>
+                外接码付259号文件要求必须装机入网，首次配置请填写装机地址，为了保障参数不会被篡改，装机成功之后将不会展示以下信息；如有设置错误，请联系技术人员重置
+            </wt:quote>
+            <wt:textbox field="Entity.AreaCode" tip-text="可以不填，默认商户入网地址的行政县区代码" />
+            <wt:textbox field="Entity.DetAddress" tip-text="设备装机详细地址 默认商户的入网详细地址，必须填写" />
+        }
+    </wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+    </wt:row>
+</wt:form>

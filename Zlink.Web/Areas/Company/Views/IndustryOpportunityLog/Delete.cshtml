@@ -1,0 +1,33 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityLogVMs.IndustryOpportunityLogVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:quote>@Localizer["Sys.DeleteConfirm"]</wt:quote>
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="推进信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.IndustryOpportunity.Name" />
+                <wt:display field="Entity.User.Name" label-text="推进人" />
+                <wt:display field="Entity.RecordTheme" />
+                <wt:display field="Entity.RecordTime" />
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="如已推进，可填写实际推进情况">
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:display field="Entity.isFlag" />
+                <wt:display field="Entity.Effect" />
+                <wt:display field="Entity.FeedBack" />
+                <wt:display field="Entity.Remark" />
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:multifile field="Entity.LogFiles" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton theme=" ButtonThemeEnum.Warm" text="@Localizer["Sys.Delete"]" />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,14 @@
+﻿@model Zlink.ViewModel.KVVMS.KVConfigVM<Zlink.Model.Configs.WechatPay>
+<wt:form vm="@Model" label-width="120">
+  @*  <div>敏感信息已隐藏</div>*@
+    <wt:textbox field="Entity.WxMchId" />
+   @* <div>敏感信息已隐藏</div>
+    <div>敏感信息已隐藏</div>*@
+    <wt:textbox field="Entity.WxPayKey" />
+        <wt:textbox field="Entity.WxPaySSLCertPath" />
+        <wt:textbox field="Entity.WxPaySSlCertPassword" />
+
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+    </wt:row>
+</wt:form>

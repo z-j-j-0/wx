@@ -1,0 +1,26 @@
+﻿@model Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:display field="Entity.SerialNo" />
+<wt:display field="Entity.Amount" />
+<wt:display field="Entity.OriginalAmount" />
+<wt:display field="Entity.DiscountAmount" />
+<wt:display field="Entity.Success" />
+<wt:display field="Entity.TargetId" />
+<wt:display field="Entity.LogType" />
+<wt:display field="Entity.RawReq" />
+<wt:display field="Entity.TradeNo" />
+<wt:display field="Entity.PayedTime" />
+<wt:display field="Entity.CallBackRaw" />
+<wt:display field="Entity.ApiName" />
+<wt:display field="Entity.Remark" />
+<wt:display field="Entity.Paramters" />
+<wt:display field="Entity.PaymentMethod" />
+<wt:display field="Entity.TenantCode" />
+</wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,46 @@
+﻿@model Zlink.ViewModel.Company.CustomerTableVMs.CustomerTableVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="基础信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:combobox field="Entity.CompanyInfoId" items="AllCompanyInfos" />
+                <div style="display:flex">
+                    <a class="layui-btn layui-btn-radius layui-btn-primary" onclick="ff.ChainChange('/comm/GetMasterBySubSchool',this)" wtm-linkto="CustomerTableVM_Entity_CompanyInfoId" style="margin:0 10px;border:none"> <i class="layui-icon layui-icon-refresh"></i></a>
+                    <wt:linkbutton target="ButtonTargetEnum.Layer" url="@Url.Action("Create","CompanyInfo",new{Area="Company"})" window-title="新建单位" text="新建单位" />
+                </div>
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:textbox field="Entity.Name" />
+                <wt:textbox field="Entity.Phone" />
+                <wt:textbox field="Entity.Department" />
+                <wt:textbox field="Entity.Position" />
+
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="相关信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+
+                <wt:combobox field="Entity.CustomersType" />
+                @if (Model.school)
+                {
+                    <wt:combobox field="Entity.UserId" items="AllUserNames" />
+                }
+                else
+                {
+                    <wt:hidden field="Entity.UserId" items="AllUserNames" />
+                }
+            </wt:row>
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:textarea field="Entity.Customer_level" />
+                <wt:textarea field="Entity.Remark" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,29 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:textbox field="Entity.Name" />
+        @if (Model.LoginUserInfo?.Roles?.FirstOrDefault()?.RoleCode == "001")
+        {
+            <wt:combobox field="Entity.Type" />
+        }
+        else
+        {
+            <wt:combobox disabled field="Entity.Type" />
+        }
+        @* <wt:combobox  field="Entity.Types" /> *@
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:multiupload field="Entity.Files" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:textarea field="Entity.Remark"></wt:textarea>
+    </wt:row>
+    <wt:grid vm="@Model.LogVm" url="/Company/IndustryOpportunityLog/Search" need-show-filter="false" need-show-print="false" height="400" />
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,12 @@
+﻿@model Zlink.ViewModel.payment.PaymentLogVMs.PaymentLogListVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true">
+<wt:row items-per-row="ItemsPerRowEnum.Three">
+<wt:textbox field="Searcher.SerialNo" />
+<wt:combobox field="Searcher.Success" empty-text="@Localizer["Sys.All"]" />
+        <wt:combobox field="Searcher.LogType" items="Searcher.AllLogTypes" />
+        <wt:textbox field="Searcher.TradeNo" />
+</wt:row>
+</wt:searchpanel>
+<wt:grid vm="@Model" url="/payment/PaymentLog/Search"/>

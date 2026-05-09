@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WalkingTec.Mvvm.Mvc</name>
+    </assembly>
+    <members>
+        <member name="M:WalkingTec.Mvvm.Mvc.BaseApiController.RedoUpdateModel(System.Object,System.String)">
+            <summary>
+            Set viewmodel's properties to the matching items posted by user
+            </summary>
+            <param name="vm">ViewModel</param>
+            <param name="prefix">prefix</param>
+            <returns>true if success</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.BaseController.RedoUpdateModel(System.Object,System.String)">
+            <summary>
+            Set viewmodel's properties to the matching items posted by user
+            </summary>
+            <param name="vm">ViewModel</param>
+            <param name="prefix">prefix</param>
+            <returns>true if success</returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Binders.DateRangeBinder">
+            <summary>
+            DateRangeBinder
+            DataRange model binding
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Binders.DateRangeBinder.BindModelAsync(Microsoft.AspNetCore.Mvc.ModelBinding.ModelBindingContext)">
+            <summary>
+            BindModelAsync
+            </summary>
+            <param name="bindingContext"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Binders.EnumBinder">
+            <summary>
+            EnumBinder
+            忽略enum转换空字符串时的错误
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Binders.EnumBinder.BindModelAsync(Microsoft.AspNetCore.Mvc.ModelBinding.ModelBindingContext)">
+            <summary>
+            BindModelAsync
+            </summary>
+            <param name="bindingContext"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Binders.StringBinderProvider">
+            <summary>
+            CustomBinderProvider
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Binders.StringBinderProvider.GetBinder(Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderProviderContext)">
+            <summary>
+            GetBinder
+            </summary>
+            <param name="context"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Binders.StringIgnoreLTGTBinder">
+            <summary>
+            StringIgnoreLTGTBinder
+            忽略客户端提交的 &lt;及&gt;字符
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.Binders.StringIgnoreLTGTBinder.BindModelAsync(Microsoft.AspNetCore.Mvc.ModelBinding.ModelBindingContext)">
+            <summary>
+            BindModelAsync
+            </summary>
+            <param name="bindingContext"></param>
+            <returns></returns>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.Binders.StringNeedLTGTAttribute">
+            <summary>
+            StringNeedLTGT
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Mvc.FieldInfo.SubField">
+            <summary>
+            字段关联的类名
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Mvc.FieldInfo.SubIdField">
+            <summary>
+            多对多关系时，记录中间表关联到主表的字段名称
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FileExtension.GetExportData``1(WalkingTec.Mvvm.Core.IBasePagedListVM{``0,WalkingTec.Mvvm.Core.BaseSearcher},System.String)">
+            <summary>
+            生成下载文件
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="self"></param>
+            <param name="ExportName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FrameworkServiceExtension.GetAllModules(System.Collections.Generic.List{System.Type})">
+            <summary>
+            获取所有模块
+            </summary>
+            <param name="controllers"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FrameworkServiceExtension.GetAllAccessUrls(System.Collections.Generic.List{System.Type})">
+            <summary>
+            获取所有无需权限验证的链接
+            </summary>
+            <param name="controllers"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FResultExtension.CloseDialog(WalkingTec.Mvvm.Mvc.FResult)">
+            <summary>
+            创建一个关闭指定窗口的Result
+            </summary>
+            <param name="self">ContentResult</param>
+            <returns>返回当前对象</returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FResultExtension.RefreshGridRow(WalkingTec.Mvvm.Mvc.FResult,System.Guid,System.String)">
+            <summary>
+            Layui暂时不支持单行刷新，所以现在是 RefreshGrid
+            </summary>
+            <param name="self"></param>
+            <param name="id"></param>
+            <param name="winId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FResultExtension.RefreshPage(WalkingTec.Mvvm.Mvc.FResult)">
+            <summary>
+            刷新当前页面
+            </summary>
+            <param name="self"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.FResultExtension.RedirectUrl(WalkingTec.Mvvm.Mvc.FResult,System.String)">
+            <summary>
+            跳转浏览器页面
+            </summary>
+            <param name="self"></param>
+            <param name="url">url</param>
+            <returns></returns>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Mvc.HttpContextExtention.REMOTE_IP_HEADER">
+            <summary>
+            客户端 Ip 头
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.IconFontsHelper.ResolveIconfont(System.String,System.Collections.Generic.HashSet{System.String},System.Collections.Generic.Dictionary{System.String,System.String[]})">
+            <summary>
+            解析
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Mvc.Helper.WtmContextOption.CsSelector">
+            <summary>
+            A Func that return ConnectionString key name, used for multi database program to select a db at run time
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Mvc.Helper.WtmContextOption.DataPrivileges">
+            <summary>
+            Set the data privileges that this system support
+            </summary>
+        </member>
+        <member name="P:WalkingTec.Mvvm.Mvc.Helper.WtmContextOption.FileSubDirSelector">
+            <summary>
+            Set the sub directory of uploaded file, if you want to save file in different directories according to datetime or other properties, use this selector
+            </summary>
+        </member>
+        <member name="T:WalkingTec.Mvvm.Mvc.ModelStateServiceProvider">
+            <summary>
+            模拟MVC中的ModelState类
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc.ModelStateServiceProvider.AddModelError(System.String,System.String)">
+            <summary>
+            添加错误信息
+            </summary>
+            <param name="key">错误的字段名</param>
+            <param name="errorMessage">错误信息</param>
+        </member>
+        <member name="F:WalkingTec.Mvvm.Mvc._FrameworkController._securityCode">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc._FrameworkController.GetPagingData(System.String,System.String)">
+            <summary>
+            获取分页数据
+            </summary>
+            <param name="_DONOT_USE_VMNAME"></param>
+            <param name="_DONOT_USE_CS"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc._FrameworkController.UpdateModelProperty(System.String,System.Guid,System.String,System.String)">
+            <summary>
+            单元格编辑
+            </summary>
+            <param name="_DONOT_USE_VMNAME"></param>
+            <param name="id">实体主键</param>
+            <param name="field">属性名</param>
+            <param name="value">属性值</param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc._FrameworkController.GetExportExcel(System.String,System.String)">
+            <summary>
+            Download Excel
+            </summary>
+            <param name="_DONOT_USE_VMNAME"></param>
+            <param name="_DONOT_USE_CS"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WalkingTec.Mvvm.Mvc._FrameworkController.GetExcelTemplate(System.String,System.String)">
+            <summary>
+            Download Excel Template
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

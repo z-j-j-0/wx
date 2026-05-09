@@ -1,0 +1,11 @@
+﻿<wt:row>
+    @foreach (dynamic item in Model)
+    {
+        <button style="margin:10px" type="button" class="layui-btn " onclick="createNew('@item.URL','@item.Name','@item.GetHashCode()')"> @item.Name</button>
+    }
+</wt:row>
+<script>
+    function createNew(url, name, code) {
+        ff.OpenDialog(url, 'systemconfig_Create' + code, name, 600, null, undefined, false)
+    }
+</script>

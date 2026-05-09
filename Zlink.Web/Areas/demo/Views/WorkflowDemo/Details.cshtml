@@ -1,0 +1,33 @@
+﻿@model Zlink.ViewModel.demo.WorkflowDemoVMs.WorkflowDemoVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:tab>
+    <wt:tabheaders>
+            <wt:tabheader title="信息" />
+            <wt:tabheader title="审批记录" />
+        </wt:tabheaders>
+    <wt:tabcontents>
+            <wt:tabcontent>
+                <wt:row items-per-row="ItemsPerRowEnum.Two">
+                    <wt:display field="Entity.UserGroup.GroupName" />
+                    <wt:display field="Entity.UserName" />
+                    <wt:display field="Entity.Phone" />
+                    <wt:display field="Entity.Days" />
+                    <wt:display field="Entity.Reason" />
+         @*            <wt:display field="Entity.TenantCode" /> *@
+                </wt:row>
+            </wt:tabcontent>
+            <wt:tabcontent>
+                <div style="max-height:60vh;overflow-y:auto">
+                    <wt:approvelog vm="@Model" />
+                </div>
+            </wt:tabcontent>
+        </wt:tabcontents>
+       
+</wt:tab>
+
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,12 @@
+﻿@model Zlink.ViewModel.Company.CustomerVisitsTableVMs.CustomerVisitsTableListVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true">
+    <wt:row items-per-row="ItemsPerRowEnum.Three">
+        <wt:textbox field="Searcher.Name" />
+   @*      <wt:combobox field="Searcher.Type" empty-text="@Localizer["Sys.All"]" />
+        <wt:combobox field="Searcher.CustomersType" empty-text="@Localizer["Sys.All"]" />
+        <wt:textbox field="Searcher.Company" /> *@
+    </wt:row>
+</wt:searchpanel>
+<wt:grid vm="@Model" url="/Company/CustomerVisitsTable/Search" />

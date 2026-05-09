@@ -1,0 +1,52 @@
+.picker {
+  color: #757575
+}
+
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  background-color: #fff;
+  width: 100%;
+  padding-bottom: 20px;
+  z-index: 1000;
+}
+
+.img-box {
+  margin: 10px 24px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0px 1px 7px 0px rgb(237, 238, 241);
+}
+
+// .nut-textarea{
+//   border: .5px solid #ccc;
+//   padding: 10px;
+//   border-radius: 12px;
+// }
+.nut-popup-bottom,
+.nut-popup-top {
+  max-height: 90%;
+}
+
+.form-box {
+  .nut-cell-group-wrap {
+    margin: 0;
+  }
+}
+
+.weui-cells_checkbox .weui-check:checked+.weui-icon-checked:before {
+  color: #F92E1F;
+}
+
+.add-popup .nut-input,
+.add-popup .nut-textarea {
+  text-align: right;
+  padding: 0;
+}
+
+.add-popup .nut-input .taro-input,
+.add-popup .nut-input .weui-input,
+.add-popup .nut-textarea .taro-textarea {
+  text-align: right;
+  color: #595959;
+}

@@ -1,0 +1,21 @@
+﻿
+using $modelnamespace$;
+$othernamespace$
+
+namespace $vmnamespace$
+{
+    public partial class $classname$TemplateVM : BaseTemplateVM
+    {$pros$
+
+	    protected override void InitVM()
+        {$init$
+        }
+
+    }
+
+    public class $classname$ImportVM : BaseImportVM<$classname$TemplateVM, $modelname$>
+    {
+
+    }
+
+}

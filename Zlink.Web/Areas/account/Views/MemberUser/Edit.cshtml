@@ -1,0 +1,25 @@
+﻿@model Zlink.ViewModel.account.MemberUserVMs.MemberUserVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:textbox field="Entity.Points" />
+<wt:textbox field="Entity.Balance" />
+<wt:textbox field="Entity.CommissionAmount" />
+<wt:textbox field="Entity.GiveBalance" />
+<wt:textbox field="Entity.PayPassword" />
+<wt:textbox field="Entity.NickName" />
+<wt:textbox field="Entity.Src" />
+<wt:textbox field="Entity.ITCode" />
+<wt:textbox field="Entity.Password" />
+<wt:textbox field="Entity.Name" />
+<wt:switch field="Entity.IsValid" />
+<wt:upload field="Entity.PhotoId" />
+<wt:textbox field="Entity.TenantCode" />
+</wt:row>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

@@ -1,0 +1,15 @@
+﻿@model Zlink.ViewModel.account.OauthVMs.OauthVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+<wt:row items-per-row="ItemsPerRowEnum.Two">
+<wt:display field="Entity.Source" />
+<wt:display field="Entity.OpenId" />
+<wt:display field="Entity.TargetUser.Name" />
+<wt:display field="Entity.Params" />
+<wt:display field="Entity.TenantCode" />
+</wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

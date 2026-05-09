@@ -1,0 +1,11 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityListVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true">
+    <wt:row items-per-row="ItemsPerRowEnum.Three">
+        <wt:textbox field="Searcher.Name" />
+        <wt:combobox field="Searcher.Type" empty-text="@Localizer["Sys.All"]" />
+        <wt:combobox field="Searcher.UserId" items="Searcher.AllUserName" />
+    </wt:row>
+</wt:searchpanel>
+<wt:grid vm="@Model" url="/Company/BusinessOpportunity/Search" />

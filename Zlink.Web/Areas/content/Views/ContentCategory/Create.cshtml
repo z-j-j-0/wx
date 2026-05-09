@@ -1,0 +1,15 @@
+﻿@model Zlink.ViewModel.content.ContentCategoryVMs.ContentCategoryVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:textbox field="Entity.Name" />
+<wt:textbox field="Entity.SortOrder" />
+<wt:upload field="Entity.PictureId" />
+<wt:tree field="Entity.ParentId" items="AllParents"/>
+</wt:row>
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

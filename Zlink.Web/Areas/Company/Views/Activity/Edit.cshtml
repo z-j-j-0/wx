@@ -1,0 +1,40 @@
+@model Zlink.ViewModel.ActivityManager.ActivityAdminDetailVM
+@inject IStringLocalizer<Program> Localizer;
+<wt:form vm="@Model">
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:textbox field="Entity.ActivityName" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:textbox field="Entity.ActivityTitle" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:textarea field="Entity.ActivityContent" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:datetime field="Entity.StartTime" />
+        <wt:datetime field="Entity.EndTime" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.Three">
+        <wt:textbox field="Entity.SortOrder" />
+        <wt:switch field="Entity.IsTop" />
+        <wt:switch field="Entity.IsEnabled" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:combobox field="Entity.Status" />
+        <wt:textbox field="Entity.Price" />
+        <wt:textbox field="Entity.OriginalPrice" />
+        <wt:textbox field="Entity.TotalCount" />
+        <wt:textbox field="Entity.Location" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:upload field="Entity.CustomerServiceQrCodeId" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:multiupload field="Entity.Files" />
+    </wt:row>
+    <wt:hidden field="Entity.ID" />
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

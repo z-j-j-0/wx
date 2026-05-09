@@ -1,0 +1,42 @@
+﻿@model Zlink.ViewModel.Company.IndustryOpportunityVMs.IndustryOpportunityVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:form vm="@Model">
+    <div style="border:1px solid #eee;margin: 10px;padding: 10px;">
+        <wt:panel title="基础信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.Name" />
+                <wt:display field="Entity.IndustryType" />
+                <wt:display field="Entity.Type" />
+                <wt:display field="Entity.Members" />
+                <wt:display field="Entity.User.Name" label-text="机会负责人" />
+                <wt:display field="Entity.Actual_User.Name" label-text="实际负责人" />
+                <wt:display field="Entity.LastUpdated" />
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="单位信息">
+            <wt:row items-per-row="ItemsPerRowEnum.Two">
+                <wt:display field="Entity.Source" />
+                <wt:display field="Entity.CompanyInfo.Name" />
+                <wt:display field="Entity.CompanyName" />
+                <wt:display field="Entity.Phone" />
+
+            </wt:row>
+        </wt:panel>
+        <div style="padding: 5px;"></div>
+        <wt:panel title="相关信息">
+            <wt:row items-per-row="ItemsPerRowEnum.One">
+                <wt:display field="Entity.Remark" />
+                <wt:multifile field="Entity.Files" />
+            </wt:row>
+        </wt:panel>
+    </div>
+    <div style="border:1px solid #eee;font-size:18px;margin: 10px;padding: 10px;">
+        推进记录
+        <wt:grid vm="@Model.LogVm" url="/Company/IndustryOpportunityLog/Search" need-show-filter="false" need-show-print="false" height="300" />
+    </div>
+    <wt:row align="AlignEnum.Right">
+        <wt:closebutton />
+    </wt:row>
+</wt:form>

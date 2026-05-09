@@ -1,0 +1,12 @@
+﻿@model Zlink.ViewModel.KVVMS.WeChatAppVM
+<wt:form vm="@Model" label-width="120">
+    <wt:textbox field="Entity.WxAppid" />
+    <wt:textbox field="Entity.WxSecret" />
+
+    <wt:textbox field="Entity.WxAboutUrl" label-text="企业信息" tips="设置小程序上企业信息的页面地址" />
+    <wt:textbox field="Entity.WxHelpUrl" label-text="使用帮助" tips="设置小程序上使用帮助的页面地址" />
+
+    <wt:row align="AlignEnum.Right">
+        <wt:submitbutton />
+    </wt:row>
+</wt:form>

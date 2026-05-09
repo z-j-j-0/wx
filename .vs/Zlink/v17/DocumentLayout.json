@@ -1,0 +1,189 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|solutionrelative:zlink.web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.web\\areas\\company\\views\\activity\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|solutionrelative:zlink.web\\areas\\company\\views\\activity\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.web\\areas\\company\\controllers\\activitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|solutionrelative:zlink.web\\areas\\company\\controllers\\activitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.web\\areas\\company\\views\\activity\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F9A1432-C78C-4258-B106-5D366156E536}|Zlink.Web\\Zlink.Web.csproj|solutionrelative:zlink.web\\areas\\company\\views\\activity\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A22C5806-431D-426C-8517-5C820989DBE5}|Zlink.Model\\Zlink.Model.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.model\\activity\\activity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A22C5806-431D-426C-8517-5C820989DBE5}|Zlink.Model\\Zlink.Model.csproj|solutionrelative:zlink.model\\activity\\activity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{103910A9-5FDE-4D68-9CD7-56A06A338DDA}|Zlink.ViewModel\\Zlink.ViewModel.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.viewmodel\\activitymanager\\activityadminvms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{103910A9-5FDE-4D68-9CD7-56A06A338DDA}|Zlink.ViewModel\\Zlink.ViewModel.csproj|solutionrelative:zlink.viewmodel\\activitymanager\\activityadminvms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{103910A9-5FDE-4D68-9CD7-56A06A338DDA}|Zlink.ViewModel\\Zlink.ViewModel.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.viewmodel\\activitymanager\\activityvms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{103910A9-5FDE-4D68-9CD7-56A06A338DDA}|Zlink.ViewModel\\Zlink.ViewModel.csproj|solutionrelative:zlink.viewmodel\\activitymanager\\activityvms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D332B898-9B7D-409C-8BE6-22E7FA179BAB}|Zlink.DataAccess\\Zlink.DataAccess.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.dataaccess\\migrations\\20260505184607_addactivitys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D332B898-9B7D-409C-8BE6-22E7FA179BAB}|Zlink.DataAccess\\Zlink.DataAccess.csproj|solutionrelative:zlink.dataaccess\\migrations\\20260505184607_addactivitys.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D332B898-9B7D-409C-8BE6-22E7FA179BAB}|Zlink.DataAccess\\Zlink.DataAccess.csproj|e:\\network\\zjjwork\\xcpms_wx\\backend\\zlink.dataaccess\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D332B898-9B7D-409C-8BE6-22E7FA179BAB}|Zlink.DataAccess\\Zlink.DataAccess.csproj|solutionrelative:zlink.dataaccess\\datacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{60a19d42-2dd7-43f3-be90-c7a9cb7d28f4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Zlink.Web\\Properties\\launchSettings.json",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Zlink.Web\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-06T02:15:19.681Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Views\\Activity\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Zlink.Web\\Areas\\Company\\Views\\Activity\\Edit.cshtml",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Views\\Activity\\Edit.cshtml",
+              "RelativeToolTip": "Zlink.Web\\Areas\\Company\\Views\\Activity\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-05T19:37:37.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Views\\Activity\\Create.cshtml",
+              "RelativeDocumentMoniker": "Zlink.Web\\Areas\\Company\\Views\\Activity\\Create.cshtml",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Views\\Activity\\Create.cshtml",
+              "RelativeToolTip": "Zlink.Web\\Areas\\Company\\Views\\Activity\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-05T19:34:07.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ActivityController.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Controllers\\ActivityController.cs",
+              "RelativeDocumentMoniker": "Zlink.Web\\Areas\\Company\\Controllers\\ActivityController.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Web\\Areas\\Company\\Controllers\\ActivityController.cs",
+              "RelativeToolTip": "Zlink.Web\\Areas\\Company\\Controllers\\ActivityController.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAIwEYAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T19:34:01.695Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ActivityVMs.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.ViewModel\\ActivityManager\\ActivityVMs.cs",
+              "RelativeDocumentMoniker": "Zlink.ViewModel\\ActivityManager\\ActivityVMs.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.ViewModel\\ActivityManager\\ActivityVMs.cs",
+              "RelativeToolTip": "Zlink.ViewModel\\ActivityManager\\ActivityVMs.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAMwN8AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T19:28:45.601Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ActivityAdminVMs.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.ViewModel\\ActivityManager\\ActivityAdminVMs.cs",
+              "RelativeDocumentMoniker": "Zlink.ViewModel\\ActivityManager\\ActivityAdminVMs.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.ViewModel\\ActivityManager\\ActivityAdminVMs.cs",
+              "RelativeToolTip": "Zlink.ViewModel\\ActivityManager\\ActivityAdminVMs.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAApwJcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T19:28:32.488Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "20260505184607_AddActivitys.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.DataAccess\\Migrations\\20260505184607_AddActivitys.cs",
+              "RelativeDocumentMoniker": "Zlink.DataAccess\\Migrations\\20260505184607_AddActivitys.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.DataAccess\\Migrations\\20260505184607_AddActivitys.cs",
+              "RelativeToolTip": "Zlink.DataAccess\\Migrations\\20260505184607_AddActivitys.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvw8AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T18:46:08.535Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DataContext.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.DataAccess\\DataContext.cs",
+              "RelativeDocumentMoniker": "Zlink.DataAccess\\DataContext.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.DataAccess\\DataContext.cs",
+              "RelativeToolTip": "Zlink.DataAccess\\DataContext.cs",
+              "ViewState": "AgIAAI0BAAAAAAAAAAAAAJYBAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T18:36:20.934Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Activity.cs",
+              "DocumentMoniker": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Model\\Activity\\Activity.cs",
+              "RelativeDocumentMoniker": "Zlink.Model\\Activity\\Activity.cs",
+              "ToolTip": "E:\\NetWork\\ZJJWork\\xcpms_wx\\backend\\Zlink.Model\\Activity\\Activity.cs",
+              "RelativeToolTip": "Zlink.Model\\Activity\\Activity.cs",
+              "ViewState": "AgIAALQAAAAAAAAAAAAYwLgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-05T18:32:38.601Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿@model Zlink.ViewModel.demo.WorkflowDemoVMs.WorkflowDemoListVM
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true">
+<wt:row items-per-row="ItemsPerRowEnum.Three">
+<wt:combobox field="Searcher.UserGroupId" items="Searcher.AllUserGroups" empty-text="@Localizer["Sys.All"]" />
+<wt:textbox field="Searcher.UserName" />
+<wt:textbox field="Searcher.Phone" />
+</wt:row>
+</wt:searchpanel>
+<wt:grid vm="@Model" url="/demo/WorkflowDemo/Search"/>

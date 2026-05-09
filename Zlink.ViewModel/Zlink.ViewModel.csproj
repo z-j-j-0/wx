@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PreserveCompilationReferences>true</PreserveCompilationReferences>
+	  <GenerateDocumentationFile>true</GenerateDocumentationFile>
+ </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Elsa.Retention" Version="2.14.1" />
+    <PackageReference Include="Senparc.Weixin.MP" Version="16.18.2.1" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\WTM\WalkingTec.Mvvm.Mvc\WalkingTec.Mvvm.Mvc.csproj" />
+    <ProjectReference Include="..\Zlink.Extensions\Zlink.Extensions.csproj" />
+    <ProjectReference Include="..\Zlink.Model\Zlink.Model.csproj" />
+    <ProjectReference Include="..\Zlink.Payment\Zlink.Payment.csproj" />
+  </ItemGroup>
+</Project>
+
